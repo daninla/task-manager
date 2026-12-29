@@ -1,31 +1,37 @@
 # Progress Log
 
-Claude: update this file as implementation proceeds. Do not mark a task complete until it has been implemented and verified.
-
 ## Current status
-- [ ] Repository inspected.
-- [ ] Architecture and dependencies confirmed.
-- [ ] Workspace foundation.
-- [ ] Shared schemas/contracts.
-- [ ] Database schema and migration.
-- [ ] Backend projects API.
-- [ ] Backend tasks API.
-- [ ] Seed data.
-- [ ] Backend tests.
-- [ ] Frontend foundation and app shell.
-- [ ] Projects UI.
-- [ ] Tasks UI.
-- [ ] Frontend tests.
-- [ ] Playwright E2E.
-- [ ] Independent review.
-- [ ] Full verification.
-- [ ] README.
+- [x] Repository inspected.
+- [x] Architecture and dependencies confirmed.
+- [x] Workspace foundation.
+- [x] Shared schemas/contracts.
+- [x] Database schema and migration.
+- [x] Backend projects API.
+- [x] Backend tasks API.
+- [x] Seed data.
+- [x] Backend tests.
+- [x] Frontend foundation and app shell.
+- [x] Projects UI.
+- [x] Tasks UI.
+- [x] Frontend tests.
+- [x] Playwright E2E.
+- [x] Independent review.
+- [x] Full verification.
+- [x] README.
 
 ## Verification log
 
 | Date | Command/check | Result | Notes |
 |---|---|---|---|
-| Not started | — | — | Claude must record actual commands and observed outcomes. |
+| 2026-12-29 | `pnpm install --frozen-lockfile` in a fresh clone | Pass | Generates the Prisma client |
+| 2026-12-29 | `pnpm db:deploy`, `pnpm db:seed` (twice) | Pass | 3 projects and 14 tasks after both runs |
+| 2026-12-29 | `pnpm lint`, `pnpm format:check`, typecheck of all packages and E2E | Pass | |
+| 2026-12-29 | `pnpm test` | Pass | 50 tests: shared 19, backend 6, frontend 25 |
+| 2026-12-29 | `pnpm test:integration` | Pass | 14 tests; also passed with `TZ` set to Honolulu and Kiritimati |
+| 2026-12-29 | `pnpm test:e2e` (includes production builds) | Pass | 4 Chromium tests |
+| 2026-12-29 | Manual review of screenshots at 1280, 768 and 375 px | Pass | No browser console errors |
+| 2026-12-29 | Independent read-only review | Done | No critical or high findings; 3 medium and 6 low findings fixed |
 
 ## Blockers and known limitations
-- None yet. Record environment-specific blockers here.
+- E2E tests run in Chromium only; Firefox and Safari were not checked.
+- Not tested with a screen reader.

@@ -6,7 +6,7 @@ A small full-stack dashboard for managing projects and their tasks: project and 
 
 ## Prerequisites
 
-- Node.js 22.18+ (or 24)
+- Node.js 24.15+ (or 22.22.2+)
 - pnpm 11 or newer
 - Docker with Docker Compose
 
