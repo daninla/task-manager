@@ -23,7 +23,7 @@ These choices were discussed and confirmed. Do not reopen them unless a real com
 | HTTP integration tests | Supertest |
 | E2E | Playwright |
 | Local database | Docker Compose for PostgreSQL only |
-| Theme | System (default), light and dark |
+| Theme | Dark (default) and light |
 | Visual direction | Linear-inspired, original implementation |
 | Task presentation | Compact list view |
 | Forms | Dedicated create/edit pages |

@@ -35,6 +35,7 @@
 | 2026-12-29 | All checks after those fixes | Pass | 52 unit, 16 integration, 7 E2E tests in each of 3 browsers; `pnpm audit` reports no known vulnerabilities |
 | 2026-12-29 | All checks after the frontend refactor and redesign | Pass | Same test counts; screenshots reviewed at 1280, 768 and 375 px without console errors |
 | 2026-12-29 | All checks after adding languages and themes | Pass | 54 unit, 16 integration, 8 E2E tests in each of 3 browsers; light and dark, English and Ukrainian screenshots reviewed |
+| 2026-12-29 | All checks after reducing themes to dark (default) and light | Pass | Same test counts |
 
 ## Blockers and known limitations
 - Safari is covered through Playwright WebKit, not the Safari app itself.

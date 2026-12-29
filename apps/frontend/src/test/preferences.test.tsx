@@ -25,9 +25,9 @@ describe('preferences', () => {
     await waitFor(() => expect(localStorage.getItem('preferences')).toContain('"uk"'));
   });
 
-  it('ignores damaged saved values', async () => {
-    localStorage.setItem('preferences', '{"state":{"theme":"neon","language":"xx"},"version":0}');
+  it('replaces an unknown saved value and keeps the valid one', async () => {
+    localStorage.setItem('preferences', '{"state":{"theme":"neon","language":"uk"},"version":0}');
     await usePreferences.persist.rehydrate();
-    expect(usePreferences.getState()).toMatchObject({ theme: 'system', language: 'en' });
+    expect(usePreferences.getState()).toMatchObject({ theme: 'dark', language: 'uk' });
   });
 });

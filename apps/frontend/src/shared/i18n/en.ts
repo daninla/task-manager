@@ -11,7 +11,7 @@ export const en = {
   },
   preferences: {
     theme: 'Theme',
-    themes: { system: 'System', light: 'Light', dark: 'Dark' },
+    themes: { light: 'Light', dark: 'Dark' },
     language: 'Language',
   },
   common: {

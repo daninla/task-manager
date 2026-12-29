@@ -12,7 +12,7 @@ export const uk: Messages = {
   },
   preferences: {
     theme: 'Тема',
-    themes: { system: 'Системна', light: 'Світла', dark: 'Темна' },
+    themes: { light: 'Світла', dark: 'Темна' },
     language: 'Мова',
   },
   common: {

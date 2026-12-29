@@ -38,16 +38,12 @@
 @layer base {
   /* `color-scheme` alone switches the palette, native controls and scrollbars. */
   html {
-    color-scheme: light dark;
+    color-scheme: dark;
     accent-color: var(--color-accent);
   }
 
   html[data-theme='light'] {
     color-scheme: light;
-  }
-
-  html[data-theme='dark'] {
-    color-scheme: dark;
   }
 
   body {

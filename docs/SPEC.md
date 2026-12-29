@@ -32,7 +32,7 @@ Build a small full-stack task management application that lets users manage proj
 ### Dashboard and UX
 - Dashboard shows the projects navigation and tasks for the selected project.
 - Task presentation is a compact list, not Kanban.
-- Linear-inspired visual direction with light, dark and system themes.
+- Linear-inspired visual direction with dark (default) and light themes.
 - English and Ukrainian interface; English seed data.
 - Responsive behavior for desktop, tablet, and mobile.
 - Clear loading, empty, error, validation, success, and destructive-confirmation states.

@@ -204,10 +204,12 @@ test('moves focus to the next task when a status change filters the row out', as
 });
 
 test('remembers the chosen language and theme', async ({ page, request }) => {
-  await page.emulateMedia({ colorScheme: 'dark' });
+  // Dark is the default even when the operating system prefers light.
+  await page.emulateMedia({ colorScheme: 'light' });
   const projectId = await createProject(request, 'Preferences');
   await page.goto(`/projects/${projectId}`);
   const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
   const dark = await background();
 
   await page.getByRole('radio', { name: 'Light' }).click();
