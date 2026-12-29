@@ -49,7 +49,7 @@ The test databases are created automatically and **wiped by the tests**. If port
 | `pnpm db:deploy`                                     | Apply committed migrations                                                                 |
 | `pnpm db:seed`                                       | Reset the example data; safe to run repeatedly                                             |
 
-Before the first E2E run, install the browser with `pnpm exec playwright install chromium`.
+Before the first E2E run, install the browsers with `pnpm exec playwright install chromium firefox webkit`.
 
 ## Architecture
 

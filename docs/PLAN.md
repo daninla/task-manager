@@ -4,7 +4,7 @@ Claude should refine this plan after inspecting the repository and current toolc
 
 ## Stage 0 — Repository and architecture
 - [x] Inspect repository, Git status, Node/pnpm versions, and existing code.
-- [x] Verify compatible stable dependency versions (npm metadata, installed type definitions and CLI output; the online docs were not browsed).
+- [x] Verify compatible stable dependency versions against npm metadata and the official Prisma, NestJS, TanStack Query, React Router, Tailwind CSS and Zod docs.
 - [x] Confirm pnpm workspace layout and root scripts.
 - [x] Record any necessary deviations in DECISIONS.md.
 

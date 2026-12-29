@@ -7,5 +7,4 @@ apps/backend/src/generated
 apps/backend/prisma/migrations
 .claude
 CLAUDE.md
-PROMPT.md
 docs

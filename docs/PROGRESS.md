@@ -28,10 +28,10 @@
 | 2026-12-29 | `pnpm lint`, `pnpm format:check`, typecheck of all packages and E2E | Pass | |
 | 2026-12-29 | `pnpm test` | Pass | 50 tests: shared 19, backend 6, frontend 25 |
 | 2026-12-29 | `pnpm test:integration` | Pass | 14 tests; also passed with `TZ` set to Honolulu and Kiritimati |
-| 2026-12-29 | `pnpm test:e2e` (includes production builds) | Pass | 4 Chromium tests |
+| 2026-12-29 | `pnpm test:e2e` (includes production builds) | Pass | 4 tests in each of Chromium, Firefox and WebKit |
 | 2026-12-29 | Manual review of screenshots at 1280, 768 and 375 px | Pass | No browser console errors |
 | 2026-12-29 | Independent read-only review | Done | No critical or high findings; 3 medium and 6 low findings fixed |
 
 ## Blockers and known limitations
-- E2E tests run in Chromium only; Firefox and Safari were not checked.
+- Safari is covered through Playwright WebKit, not the Safari app itself.
 - Not tested with a screen reader.

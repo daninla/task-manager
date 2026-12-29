@@ -114,7 +114,9 @@ test('deleting the open project moves to a remaining one', async ({ page, reques
   await page.goto(`/projects/${projectId}`);
   const openDialog = page.getByRole('button', { name: 'Delete', exact: true });
 
-  await openDialog.click();
+  // Opened from the keyboard: Safari does not focus buttons on mouse click.
+  await openDialog.press('Enter');
+  await expect(page.getByRole('alertdialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('alertdialog')).toBeHidden();
   await expect(openDialog).toBeFocused();
