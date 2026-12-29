@@ -55,16 +55,16 @@ Build a small full-stack task management application that lets users manage proj
 - No light theme.
 
 ## Acceptance criteria
-- [ ] User can create, view, update, and delete a project.
-- [ ] User can create, view, update, and delete tasks within a project.
-- [ ] New tasks default to `TODO` and `MEDIUM`.
-- [ ] Invalid request payloads are rejected with useful validation errors.
-- [ ] Unknown project/task IDs return appropriate not-found responses.
-- [ ] Project deletion removes its associated tasks.
-- [ ] Task list filters correctly by status and priority, including combined filters.
-- [ ] Status can be changed from the list without opening the edit page.
-- [ ] Overdue tasks are identified correctly; completed tasks are never marked overdue.
-- [ ] Dashboard handles loading, empty, and error states.
-- [ ] Seed creates three projects and a useful variety of tasks without duplicates on repeated runs.
-- [ ] Automated tests cover critical business and user flows.
-- [ ] Both applications build successfully and instructions are documented.
+- [x] User can create, view, update, and delete a project.
+- [x] User can create, view, update, and delete tasks within a project.
+- [x] New tasks default to `TODO` and `MEDIUM`.
+- [x] Invalid request payloads are rejected with useful validation errors.
+- [x] Unknown project/task IDs return appropriate not-found responses.
+- [x] Project deletion removes its associated tasks.
+- [x] Task list filters correctly by status and priority, including combined filters.
+- [x] Status can be changed from the list without opening the edit page.
+- [x] Overdue tasks are identified correctly; completed tasks are never marked overdue.
+- [x] Dashboard handles loading, empty, and error states.
+- [x] Seed creates three projects and a useful variety of tasks without duplicates on repeated runs.
+- [x] Automated tests cover critical business and user flows.
+- [x] Both applications build successfully and instructions are documented.

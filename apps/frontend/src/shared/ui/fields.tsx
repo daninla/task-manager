@@ -53,7 +53,7 @@ export function TextField({
 }: FieldProps & ComponentProps<'input'>) {
   return (
     <Field label={label} error={error} required={required}>
-      {(control) => <input className={controlClass} {...props} {...control} />}
+      {(control) => <input className={`${controlClass} py-2`} {...props} {...control} />}
     </Field>
   );
 }
@@ -66,7 +66,9 @@ export function TextAreaField({
 }: FieldProps & ComponentProps<'textarea'>) {
   return (
     <Field label={label} error={error} required={required}>
-      {(control) => <textarea rows={5} className={controlClass} {...props} {...control} />}
+      {(control) => (
+        <textarea rows={5} className={`${controlClass} py-2`} {...props} {...control} />
+      )}
     </Field>
   );
 }
@@ -84,10 +86,16 @@ export function SelectField({
   );
 }
 
-export function Select({ className = '', ...props }: ComponentProps<'select'>) {
+export function Select({
+  compact = false,
+  ...props
+}: ComponentProps<'select'> & { compact?: boolean }) {
   return (
     <span className="relative inline-flex">
-      <select className={`${controlClass} w-full appearance-none pr-8 ${className}`} {...props} />
+      <select
+        className={`${controlClass} w-full appearance-none pr-8 ${compact ? 'py-1.5' : 'py-2'}`}
+        {...props}
+      />
       <ChevronIcon className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-muted" />
     </span>
   );

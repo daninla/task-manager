@@ -27,7 +27,7 @@ export function StatusSelect({ task }: { task: Task }) {
         aria-busy={update.isPending}
         value={status}
         onChange={(event) => change(event.target.value as TaskStatus)}
-        className="w-34 appearance-none rounded-md border border-transparent bg-transparent py-1 pr-6 pl-8 transition-colors hover:border-line hover:bg-raised aria-busy:opacity-60 pointer-coarse:min-h-11 pointer-coarse:text-base"
+        className="w-34 appearance-none pointer-coarse:w-39 rounded-md border border-transparent bg-transparent py-1 pr-6 pl-8 transition-colors hover:border-line hover:bg-raised aria-busy:opacity-60 pointer-coarse:min-h-11 pointer-coarse:text-base"
       >
         {TASK_STATUSES.map((value) => (
           <option key={value} value={value}>

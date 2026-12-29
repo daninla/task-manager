@@ -49,6 +49,23 @@ These choices were discussed and confirmed. Do not reopen them unless a real com
 - Zustand must not duplicate TanStack Query server data.
 - Choose compatible stable package versions based on current official docs at implementation time; commit the pnpm lockfile.
 
+## Implementation record (December 2026)
+
+Version pins that differ from the newest release, and why:
+- **Prisma 7.10.1** for the CLI, client and adapter. The `prisma` CLI is already published as 8.x while the latest stable `@prisma/client` is 7.x; mixing majors is unsupported.
+- **TypeScript 6.0** because `typescript-eslint` does not support TypeScript 7 yet.
+- **`react-router` only**: `react-router-dom` is no longer the primary package.
+
+Choices left open by the specification:
+- **Filtering is server-side** (`?status=&priority=`), backed by the `(projectId, status)` index, which also serves plain `projectId` lookups. The active filters live in the page URL.
+- **Partial updates**: omitted fields stay unchanged, `null` (or blank text) clears optional fields, empty bodies and unknown fields are rejected with 400. A task cannot be moved between projects, so `projectId` in the body is rejected.
+- **Validation**: a small custom Zod pipe.
+- **Backend build**: plain `tsc` and `node --watch`; the Nest CLI added nothing needed here.
+- **Zustand** is used only for toast notifications, which must outlive the page that triggered them.
+- **Single project lookups in the UI** come from the cached project list that the sidebar needs anyway.
+- **Seed due dates** are relative to the day the seed runs, so the overdue examples stay overdue. IDs are fixed; re-running resets the examples and leaves other data alone.
+- **Separate databases** for integration (`_test`) and E2E (`_e2e`) tests; both suites refuse to run against any other name.
+
 ## Assumptions to implement consistently
 - Project `name` must be non-empty after trimming; set a sensible maximum length (e.g. 120).
 - Task `title` must be non-empty after trimming; set a sensible maximum length (e.g. 200).

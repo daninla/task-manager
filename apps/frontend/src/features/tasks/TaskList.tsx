@@ -57,13 +57,13 @@ function TaskRow({ task, onDelete }: { task: Task; onDelete: () => void }) {
         </button>
       </div>
       <div className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem] md:contents">
-        <span className="md:order-1">
+        <span className="flex md:order-1">
           <StatusSelect task={task} />
         </span>
-        <span className="md:order-3">
+        <span className="flex md:order-3">
           <PriorityLabel priority={task.priority} />
         </span>
-        <span className="md:order-4">
+        <span className="flex md:order-4">
           <DueDate task={task} />
         </span>
       </div>

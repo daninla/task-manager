@@ -1,0 +1,127 @@
+# Task Manager
+
+A small full-stack dashboard for managing projects and their tasks: project and task CRUD, inline status changes, status and priority filters, and overdue indicators.
+
+**Stack:** NestJS · Prisma · PostgreSQL · React · Vite · Tailwind CSS · TanStack Query · React Hook Form · Zod · Vitest · Supertest · Playwright
+
+## Prerequisites
+
+- Node.js 22.18+ (or 24)
+- pnpm 11 or newer
+- Docker with Docker Compose
+
+## Setup
+
+```bash
+cp .env.example .env
+pnpm install
+pnpm db:up       # start PostgreSQL and wait until it is healthy
+pnpm db:deploy   # apply migrations
+pnpm db:seed     # three example projects with tasks
+pnpm dev
+```
+
+Open <http://localhost:5173>. The API runs on <http://localhost:3000/api>; the Vite dev server proxies `/api` to it.
+
+### Environment
+
+| Variable            | Purpose                                                   |
+| ------------------- | --------------------------------------------------------- |
+| `DATABASE_URL`      | Database for the API, migrations and seed                 |
+| `API_PORT`          | API port (default `3000`)                                 |
+| `TEST_DATABASE_URL` | Integration test database; the name must end with `_test` |
+| `E2E_DATABASE_URL`  | E2E test database; the name must end with `_e2e`          |
+
+The test databases are created automatically and **wiped by the tests**. If port 5432 is taken, change the published port in `docker-compose.yml` and in the three URLs.
+
+## Commands
+
+| Command                                              | What it does                                                                               |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `pnpm dev`                                           | API and web app in watch mode                                                              |
+| `pnpm build`                                         | Production builds (`node apps/backend/dist/main.js`, static files in `apps/frontend/dist`) |
+| `pnpm lint` / `pnpm format:check` / `pnpm typecheck` | Static checks (`pnpm format` rewrites files)                                               |
+| `pnpm test`                                          | Unit and component tests; no database needed                                               |
+| `pnpm test:integration`                              | API tests (Supertest) against PostgreSQL                                                   |
+| `pnpm test:e2e`                                      | Builds the apps and runs Playwright on ports 3100 and 4173                                 |
+| `pnpm db:up` / `pnpm db:down`                        | Start / stop PostgreSQL (data is kept in a volume)                                         |
+| `pnpm db:migrate`                                    | Create and apply a migration after changing `schema.prisma`                                |
+| `pnpm db:deploy`                                     | Apply committed migrations                                                                 |
+| `pnpm db:seed`                                       | Reset the example data; safe to run repeatedly                                             |
+
+Before the first E2E run, install the browser with `pnpm exec playwright install chromium`.
+
+## Architecture
+
+```text
+apps/backend      NestJS modular monolith: Controller → Service → Repository → Prisma
+apps/frontend     React app: app / pages / features / entities / shared
+packages/shared   Zod schemas, enums and API types used by both sides
+e2e               Playwright tests
+```
+
+- **One contract.** The API validates every request with the schemas in `packages/shared`; the forms use the same ones.
+- **State.** TanStack Query owns server data, the URL owns filters, and Zustand holds only toast notifications.
+- **Due dates are calendar days**, not moments: `YYYY-MM-DD` in the API, `DATE` in PostgreSQL, never converted between timezones. A task is overdue when its due date is before the user's current day and it is not done. This is computed, not stored.
+- **Deleting a project** deletes its tasks through a database-level cascade.
+
+Decisions and version pins are explained in [docs/DECISIONS.md](docs/DECISIONS.md).
+
+### Web routes
+
+| Route                                                                       | Page                              |
+| --------------------------------------------------------------------------- | --------------------------------- |
+| `/`                                                                         | First project, or the empty state |
+| `/projects/new`, `/projects/:projectId/edit`                                | Project forms                     |
+| `/projects/:projectId?status=&priority=`                                    | Project with its task list        |
+| `/projects/:projectId/tasks/new`, `/projects/:projectId/tasks/:taskId/edit` | Task forms                        |
+
+## API
+
+| Method | Endpoint                                           | Purpose                               | Success |
+| ------ | -------------------------------------------------- | ------------------------------------- | ------- |
+| GET    | `/api/projects`                                    | List projects                         | 200     |
+| POST   | `/api/projects`                                    | Create a project                      | 201     |
+| GET    | `/api/projects/:projectId`                         | Get a project                         | 200     |
+| PATCH  | `/api/projects/:projectId`                         | Update a project                      | 200     |
+| DELETE | `/api/projects/:projectId`                         | Delete a project and its tasks        | 204     |
+| GET    | `/api/projects/:projectId/tasks?status=&priority=` | List tasks; both filters are optional | 200     |
+| POST   | `/api/projects/:projectId/tasks`                   | Create a task                         | 201     |
+| GET    | `/api/tasks/:taskId`                               | Get a task                            | 200     |
+| PATCH  | `/api/tasks/:taskId`                               | Update a task                         | 200     |
+| PATCH  | `/api/tasks/:taskId/status`                        | Change only the status                | 200     |
+| DELETE | `/api/tasks/:taskId`                               | Delete a task                         | 204     |
+
+| Field          | Rules                                   |
+| -------------- | --------------------------------------- |
+| Project `name` | Required, up to 120 characters          |
+| Task `title`   | Required, up to 200 characters          |
+| `description`  | Optional, up to 2000 characters         |
+| `status`       | `TODO` (default), `IN_PROGRESS`, `DONE` |
+| `priority`     | `LOW`, `MEDIUM` (default), `HIGH`       |
+| `dueDate`      | Optional, `YYYY-MM-DD`, from 1900-01-01 |
+
+Text is trimmed. On update, omitted fields stay unchanged and `null` clears optional ones. A task cannot be moved to another project.
+
+```bash
+curl -X POST http://localhost:3000/api/projects/00000000-0000-4000-8000-000001000000/tasks \
+  -H 'Content-Type: application/json' \
+  -d '{"title": "Prepare wireframes", "priority": "HIGH", "dueDate": "2027-01-15"}'
+```
+
+Successful responses return the resource itself, without an envelope. Errors share one shape:
+
+```json
+{
+  "statusCode": 400,
+  "error": "Bad Request",
+  "message": "Validation failed",
+  "details": [{ "path": "title", "message": "Title is required" }]
+}
+```
+
+`400` means invalid input or a malformed ID, `404` an unknown project, task or route, and `500` an unexpected failure (logged on the server, never detailed in the response).
+
+## Scope
+
+There is no authentication: this is a single shared workspace intended for local use.

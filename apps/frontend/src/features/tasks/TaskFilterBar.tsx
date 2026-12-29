@@ -14,7 +14,7 @@ export function TaskFilterBar({ filters, onChange, onClear }: TaskFilterBarProps
     <div role="group" aria-label="Filter tasks" className="flex flex-wrap items-center gap-2">
       <Select
         aria-label="Filter by status"
-        className="py-1.5"
+        compact
         value={filters.status ?? ''}
         onChange={(event) => onChange('status', event.target.value)}
       >
@@ -27,7 +27,7 @@ export function TaskFilterBar({ filters, onChange, onClear }: TaskFilterBarProps
       </Select>
       <Select
         aria-label="Filter by priority"
-        className="py-1.5"
+        compact
         value={filters.priority ?? ''}
         onChange={(event) => onChange('priority', event.target.value)}
       >

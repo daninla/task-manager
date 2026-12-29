@@ -11,4 +11,4 @@ export const iconButtonClass =
   'inline-flex size-8 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-raised hover:text-fg pointer-coarse:size-11';
 
 export const controlClass =
-  'rounded-md border border-line-strong bg-surface px-3 py-2 text-fg placeholder:text-muted hover:border-muted aria-invalid:border-danger pointer-coarse:text-base';
+  'rounded-md border border-line-strong bg-surface px-3 text-fg placeholder:text-muted hover:border-muted aria-invalid:border-danger pointer-coarse:text-base';

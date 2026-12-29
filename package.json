@@ -13,7 +13,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "pnpm build:shared && pnpm -r typecheck",
+    "typecheck": "pnpm build:shared && tsc && pnpm -r typecheck",
     "test": "pnpm build:shared && pnpm -r test",
     "test:integration": "pnpm build:shared && pnpm --filter @task-manager/backend test:integration",
     "test:e2e": "pnpm build && playwright test",
