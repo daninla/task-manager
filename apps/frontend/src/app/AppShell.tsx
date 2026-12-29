@@ -1,12 +1,15 @@
 import { useEffect, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
+import { PreferencesPanel } from '@/features/preferences/PreferencesPanel';
 import { ProjectNav } from '@/features/projects/ProjectNav';
 import { paths } from '@/shared/config/paths';
 import { IconButton } from '@/shared/ui/Button';
 import { CloseIcon, MenuIcon } from '@/shared/ui/icons';
 import { Toaster } from '@/shared/ui/Toaster';
+import { useMessages } from '@/shared/i18n';
 
 export function AppShell() {
+  const t = useMessages();
   const { pathname } = useLocation();
   const mainRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDialogElement>(null);
@@ -29,7 +32,7 @@ export function AppShell() {
         href="#main"
         className="sr-only z-20 rounded-md bg-accent px-3 py-2 text-accent-fg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
-        Skip to content
+        {t.app.skipToContent}
       </a>
 
       <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col lg:flex">
@@ -37,12 +40,13 @@ export function AppShell() {
           <Brand />
         </div>
         <ProjectNav />
+        <PreferencesPanel />
       </aside>
 
       <header className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-canvas px-4 py-2 lg:hidden">
         <Brand />
         <IconButton
-          label="Open project navigation"
+          label={t.app.openNavigation}
           aria-haspopup="dialog"
           onClick={() => drawerRef.current?.showModal()}
         >
@@ -52,7 +56,7 @@ export function AppShell() {
 
       <dialog
         ref={drawerRef}
-        aria-label="Project navigation"
+        aria-label={t.app.navigation}
         className="m-0 h-dvh max-h-none w-72 max-w-[85vw] border-r border-line bg-surface text-fg backdrop:bg-black/60 open:flex open:flex-col lg:hidden"
         onClick={(event) => {
           // Close on the backdrop, or when the link to the current page is chosen.
@@ -63,11 +67,12 @@ export function AppShell() {
       >
         <div className="flex items-center justify-between px-4 py-2">
           <Brand />
-          <IconButton label="Close project navigation" onClick={closeDrawer}>
+          <IconButton label={t.app.closeNavigation} onClick={closeDrawer}>
             <CloseIcon />
           </IconButton>
         </div>
         <ProjectNav />
+        <PreferencesPanel />
       </dialog>
 
       <main
@@ -86,10 +91,11 @@ export function AppShell() {
 }
 
 function Brand() {
+  const t = useMessages();
   return (
     <Link to={paths.home} className="inline-flex items-center gap-2 rounded-md font-semibold">
       <Logo />
-      Task Manager
+      {t.app.name}
     </Link>
   );
 }

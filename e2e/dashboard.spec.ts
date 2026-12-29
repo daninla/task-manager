@@ -177,7 +177,7 @@ test('keeps the dialog open while a deletion is in progress', async ({ page, req
   release.resolve(undefined);
 
   const dialog = page.getByRole('alertdialog', { name: 'Delete project?' });
-  await expect(dialog.getByRole('alert')).toHaveText('Something went wrong');
+  await expect(dialog.getByRole('alert')).toHaveText('Something went wrong. Please try again.');
   await dialog.getByRole('button', { name: 'Cancel' }).click();
   await expect(dialog).toBeHidden();
   await page.getByRole('button', { name: 'Delete', exact: true }).click();
@@ -201,4 +201,23 @@ test('moves focus to the next task when a status change filters the row out', as
   await page.getByLabel('Status of Below').selectOption('Done');
   await expect(page.getByRole('heading', { name: 'No matching tasks' })).toBeVisible();
   await expect(page.getByRole('main')).toBeFocused();
+});
+
+test('remembers the chosen language and theme', async ({ page, request }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  const projectId = await createProject(request, 'Preferences');
+  await page.goto(`/projects/${projectId}`);
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const dark = await background();
+
+  await page.getByRole('radio', { name: 'Light' }).click();
+  await expect.poll(background).not.toBe(dark);
+  const light = await background();
+  await page.getByRole('radio', { name: 'Українська' }).click();
+  await expect(page.getByRole('heading', { name: 'Задач ще немає' })).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Задач ще немає' })).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'uk');
+  expect(await background()).toBe(light);
 });

@@ -1,5 +1,6 @@
 import { type ComponentProps, type ReactNode, useId } from 'react';
 import { AlertIcon, ChevronIcon } from './icons';
+import { useMessages } from '@/shared/i18n';
 
 const controlClass =
   'w-full rounded-lg border border-line-strong/70 bg-canvas px-3 text-fg transition-colors placeholder:text-muted hover:border-line-strong aria-invalid:border-danger pointer-coarse:text-base';
@@ -26,13 +27,16 @@ function Field({
   required = false,
   children,
 }: FieldProps & { children: (control: ControlProps) => ReactNode }) {
+  const t = useMessages();
   const id = useId();
   const messageId = `${id}-message`;
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="font-medium">
         {label}
-        {!required && <span className="ml-2 text-xs font-normal text-muted">Optional</span>}
+        {!required && (
+          <span className="ml-2 text-xs font-normal text-muted">{t.common.optional}</span>
+        )}
       </label>
       {children({
         id,

@@ -7,9 +7,11 @@ import { PlusIcon } from '@/shared/ui/icons';
 import { TaskFilterBar } from './TaskFilterBar';
 import { TaskList } from './TaskList';
 import { useTaskFilters } from './useTaskFilters';
+import { useMessages } from '@/shared/i18n';
 
 /** The filterable task list of one project, including its loading, empty and error states. */
 export function TasksSection({ projectId }: { projectId: string }) {
+  const t = useMessages();
   const { search } = useLocation();
   const { filters, isFiltered, setFilter, clearFilters } = useTaskFilters();
   const { data: tasks, error, refetch, isPlaceholderData } = useTasks(projectId, filters);
@@ -17,9 +19,9 @@ export function TasksSection({ projectId }: { projectId: string }) {
   const renderContent = () => {
     if (!tasks) {
       return error ? (
-        <ErrorMessage title="Could not load tasks" error={error} onRetry={() => void refetch()} />
+        <ErrorMessage title={t.tasks.loadFailed} error={error} onRetry={() => void refetch()} />
       ) : (
-        <LoadingRows label="Loading tasks" />
+        <LoadingRows label={t.tasks.loading} />
       );
     }
     if (tasks.length > 0) {
@@ -27,15 +29,13 @@ export function TasksSection({ projectId }: { projectId: string }) {
     }
     return isFiltered ? (
       <Message
-        title="No matching tasks"
-        action={<Button onClick={clearFilters}>Show all tasks</Button>}
+        title={t.tasks.noMatchesTitle}
+        action={<Button onClick={clearFilters}>{t.tasks.showAll}</Button>}
       >
-        No tasks in this project match the selected filters.
+        {t.tasks.noMatchesText}
       </Message>
     ) : (
-      <Message title="No tasks yet">
-        Add the first task to start tracking work in this project.
-      </Message>
+      <Message title={t.tasks.emptyTitle}>{t.tasks.emptyText}</Message>
     );
   };
 
@@ -43,7 +43,7 @@ export function TasksSection({ projectId }: { projectId: string }) {
     <section aria-labelledby="tasks-heading">
       <div className="mb-3 flex items-center justify-between gap-3">
         <h2 id="tasks-heading" className="flex items-center gap-2 text-base font-semibold">
-          Tasks
+          {t.tasks.title}
           {tasks && (
             <span className="rounded-full bg-raised px-2 py-0.5 text-xs font-medium tabular-nums text-muted">
               {tasks.length}
@@ -52,7 +52,7 @@ export function TasksSection({ projectId }: { projectId: string }) {
         </h2>
         <ButtonLink to={paths.newTask(projectId, search)} variant="primary">
           <PlusIcon />
-          New task
+          {t.tasks.new}
         </ButtonLink>
       </div>
       <div className="mb-3">

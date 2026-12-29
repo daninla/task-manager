@@ -4,15 +4,17 @@ import { paths } from '@/shared/config/paths';
 import { ButtonLink } from '@/shared/ui/Button';
 import { ErrorMessage, LoadingRows, Message } from '@/shared/ui/feedback';
 import { PlusIcon } from '@/shared/ui/icons';
+import { useMessages } from '@/shared/i18n';
 
 export function HomePage() {
+  const t = useMessages();
   const { data: projects, error, refetch } = useProjects();
 
   if (!projects) {
     return error ? (
-      <ErrorMessage title="Could not load projects" error={error} onRetry={() => void refetch()} />
+      <ErrorMessage title={t.projects.loadFailed} error={error} onRetry={() => void refetch()} />
     ) : (
-      <LoadingRows label="Loading projects" />
+      <LoadingRows label={t.projects.loading} />
     );
   }
   const [firstProject] = projects;
@@ -21,18 +23,18 @@ export function HomePage() {
   }
   return (
     <>
-      <title>Task Manager</title>
+      <title>{t.app.name}</title>
       <Message
-        title="Create your first project"
+        title={t.projects.emptyTitle}
         headingLevel={1}
         action={
           <ButtonLink to={paths.newProject} variant="primary">
             <PlusIcon />
-            Create project
+            {t.projects.create}
           </ButtonLink>
         }
       >
-        Projects group related tasks. Add one to start planning your work.
+        {t.projects.emptyText}
       </Message>
     </>
   );

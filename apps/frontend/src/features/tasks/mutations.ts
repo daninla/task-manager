@@ -3,6 +3,7 @@ import type { CreateTaskInput, Task, TaskStatus, UpdateTaskInput } from '@task-m
 import { tasksApi } from '@/entities/task/api';
 import { taskKeys } from '@/entities/task/queries';
 import { showToast } from '@/shared/ui/toast-store';
+import { describeError, useMessages } from '@/shared/i18n';
 
 type TaskRef = Pick<Task, 'id' | 'projectId'>;
 
@@ -30,11 +31,13 @@ export function useUpdateTask({ id, projectId }: TaskRef) {
 }
 
 export function useUpdateTaskStatus({ id, projectId }: TaskRef) {
+  const t = useMessages();
   return useMutation({
     // Quick successive changes run in order, so the last choice wins.
     scope: { id: `task-status-${id}` },
     mutationFn: (status: TaskStatus) => tasksApi.updateStatus(id, status),
-    onError: (error) => showToast('error', `Status not changed. ${error.message}`),
+    onError: (error) =>
+      showToast('error', `${t.tasks.statusNotChanged} ${describeError(error, t)}`),
     onSettled: useRefreshTaskLists(projectId),
   });
 }

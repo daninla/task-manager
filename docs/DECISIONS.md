@@ -23,7 +23,7 @@ These choices were discussed and confirmed. Do not reopen them unless a real com
 | HTTP integration tests | Supertest |
 | E2E | Playwright |
 | Local database | Docker Compose for PostgreSQL only |
-| Theme | Dark only |
+| Theme | System (default), light and dark |
 | Visual direction | Linear-inspired, original implementation |
 | Task presentation | Compact list view |
 | Forms | Dedicated create/edit pages |
@@ -36,7 +36,7 @@ These choices were discussed and confirmed. Do not reopen them unless a real com
 | Swagger | Not required |
 | Search | Not required |
 | Seed | Three projects and varied tasks; deterministic/idempotent |
-| UI language | English |
+| UI language | English and Ukrainian; the first visit follows the browser |
 | README language | English |
 | Overdue rule | Due date before today's calendar date and status is not DONE; computed, not stored |
 
@@ -66,9 +66,12 @@ Choices left open by the specification:
 - **Forms are presentational**: they validate and report values, and pages decide which mutation to run. Edit pages send only changed fields.
 - **Layer boundaries** (`app → pages → features → entities → shared`) are checked by ESLint.
 - **Typeface**: Geist, self-hosted through `@fontsource-variable/geist`. It is the only visual dependency, covers Cyrillic, and avoids requests to a font CDN.
-- **Palette**: graphite layers with one pale iris accent that carries dark text. All colors are tokens in `app/styles.css`; text meets WCAG AA contrast on every surface.
+- **Themes** replace the original dark-only scope. Each color token is a CSS `light-dark()` pair, so components have no theme-specific classes; `color-scheme` on `<html>` picks the side. A small script in `index.html` applies the saved theme before the first paint.
+- **Translations** are typed objects in `shared/i18n` instead of an i18n library: two languages need no plural rules or lazy loading, and TypeScript rejects a dictionary with a missing entry. API error messages stay in English; the UI translates errors by HTTP status and validation code.
+- **Preferences** (theme and language) live in a persisted Zustand store and are validated when read from `localStorage`.
+- **Palette**: neutral layers with one iris accent. All colors are tokens in `app/styles.css`; text meets WCAG AA contrast on every surface.
 - **Backend build**: plain `tsc` and `node --watch`; the Nest CLI added nothing needed here.
-- **Zustand** is used only for toast notifications, which must outlive the page that triggered them.
+- **Zustand** is used only for toast notifications, which must outlive the page that triggered them, and for display preferences.
 - **Single project lookups in the UI** come from the cached project list that the sidebar needs anyway.
 - **Seed due dates** are relative to the day the seed runs, so the overdue examples stay overdue. IDs are fixed; re-running resets the examples and leaves other data alone.
 - **Separate databases** for integration (`_test`) and E2E (`_e2e`) tests; both suites refuse to run against any other name.

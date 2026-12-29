@@ -1,23 +1,19 @@
 import type { FieldValues, Path, UseFormSetError } from 'react-hook-form';
 import { ApiError } from '@/shared/api/client';
 
-/** Shows server-side validation next to its field and everything else above the form. */
+/** Marks the fields the server rejected; any other failure is shown above the form. */
 export function applyServerError<TValues extends FieldValues>(
   error: unknown,
+  message: string,
   fields: readonly Path<TValues>[],
   setError: UseFormSetError<TValues>,
 ): void {
   const details = error instanceof ApiError ? error.details : [];
-  let matched = false;
-  for (const { path, message } of details) {
-    const field = fields.find((name) => name === path);
-    if (field) {
-      setError(field, { type: 'server', message });
-      matched = true;
-    }
+  const rejected = fields.filter((field) => details.some(({ path }) => path === field));
+  for (const field of rejected) {
+    setError(field, { type: 'server' });
   }
-  if (!matched) {
-    const message = error instanceof Error ? error.message : 'Something went wrong';
-    setError('root', { type: 'server', message });
+  if (rejected.length === 0) {
+    setError('root', { message });
   }
 }

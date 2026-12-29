@@ -15,7 +15,10 @@ export function ProjectBadge({
       className={`inline-flex shrink-0 items-center justify-center font-semibold ${
         size === 'lg' ? 'size-11 rounded-xl text-lg' : 'size-5 rounded-md text-[0.6875rem]'
       }`}
-      style={{ backgroundColor: `oklch(0.36 0.07 ${hue})`, color: `oklch(0.9 0.07 ${hue})` }}
+      style={{
+        backgroundColor: `light-dark(oklch(0.9 0.06 ${hue}), oklch(0.36 0.07 ${hue}))`,
+        color: `light-dark(oklch(0.4 0.1 ${hue}), oklch(0.9 0.07 ${hue}))`,
+      }}
     >
       {Array.from(project.name)[0]?.toUpperCase()}
     </span>

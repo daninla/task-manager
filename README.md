@@ -67,7 +67,8 @@ e2e               Playwright tests
   - `features`: what the user does: forms, filters, lists and mutations.
   - `entities`: projects and tasks: API calls, queries, and how they are displayed.
   - `shared`: UI primitives, the API client and `config/paths.ts`, which builds every in-app URL.
-- **State.** TanStack Query owns server data, the URL owns filters, and Zustand holds only toast notifications.
+- **Languages and themes.** Texts are typed dictionaries in `shared/i18n`; to add a language, extend `LANGUAGES` and add a dictionary, and TypeScript lists what is missing. Theme colors are `light-dark()` tokens in `app/styles.css`.
+- **State.** TanStack Query owns server data, the URL owns filters, and Zustand holds toast notifications and the saved theme and language.
 - **Due dates are calendar days**, not moments: `YYYY-MM-DD` in the API, `DATE` in PostgreSQL, never converted between timezones. A task is overdue when its due date is before the user's current day and it is not done. This is computed, not stored.
 - **Deleting a project** deletes its tasks through a database-level cascade.
 

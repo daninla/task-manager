@@ -3,8 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0b0b0e" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Applies the saved theme before the first paint; see shared/preferences/store.ts.
+      try {
+        const { state } = JSON.parse(localStorage.getItem('preferences'));
+        document.documentElement.dataset.theme = state.theme;
+      } catch {
+        // Nothing saved yet.
+      }
+    </script>
     <meta name="description" content="Manage projects and their tasks" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>

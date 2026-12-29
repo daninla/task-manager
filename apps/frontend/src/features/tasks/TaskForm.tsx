@@ -7,12 +7,13 @@ import {
   type TaskFormValues,
 } from '@task-manager/shared';
 import { useForm } from 'react-hook-form';
-import { PRIORITY_OPTIONS, STATUS_OPTIONS } from '@/entities/task/options';
+import { useTaskOptions } from '@/entities/task/useTaskOptions';
 import { applyServerError } from '@/shared/lib/form-errors';
 import { pickDirty } from '@/shared/lib/pick-dirty';
 import { TextAreaField, TextField } from '@/shared/ui/fields';
 import { FormLayout } from '@/shared/ui/FormLayout';
 import { SegmentedControl } from '@/shared/ui/SegmentedControl';
+import { describeError, describeFieldError, useMessages } from '@/shared/i18n';
 
 interface TaskFormProps {
   /** Initial values; omit to create a new task. */
@@ -24,6 +25,8 @@ interface TaskFormProps {
 }
 
 export function TaskForm({ task, submitLabel, cancelTo, onSubmit }: TaskFormProps) {
+  const t = useMessages();
+  const { statusOptions, priorityOptions } = useTaskOptions();
   const {
     register,
     handleSubmit,
@@ -44,7 +47,12 @@ export function TaskForm({ task, submitLabel, cancelTo, onSubmit }: TaskFormProp
     try {
       await onSubmit(values, pickDirty(values, dirtyFields));
     } catch (error) {
-      applyServerError(error, ['title', 'description', 'status', 'priority', 'dueDate'], setError);
+      applyServerError(
+        error,
+        describeError(error, t),
+        ['title', 'description', 'status', 'priority', 'dueDate'],
+        setError,
+      );
     }
   });
 
@@ -57,28 +65,32 @@ export function TaskForm({ task, submitLabel, cancelTo, onSubmit }: TaskFormProp
       error={errors.root?.message}
     >
       <TextField
-        label="Title"
+        label={t.tasks.name}
         required
-        placeholder="What needs to be done?"
+        placeholder={t.tasks.namePlaceholder}
         autoComplete="off"
         maxLength={TASK_TITLE_MAX_LENGTH}
-        error={errors.title?.message}
+        error={describeFieldError(errors.title, t.tasks.name, t)}
         {...register('title')}
       />
       <TextAreaField
-        label="Description"
-        placeholder="Add context, links or acceptance criteria"
-        error={errors.description?.message}
+        label={t.common.description}
+        placeholder={t.tasks.descriptionPlaceholder}
+        error={describeFieldError(errors.description, t.common.description, t)}
         {...register('description')}
       />
       <div className="grid gap-6 sm:grid-cols-2">
-        <SegmentedControl label="Status" options={STATUS_OPTIONS} {...register('status')} />
-        <SegmentedControl label="Priority" options={PRIORITY_OPTIONS} {...register('priority')} />
+        <SegmentedControl label={t.tasks.status} options={statusOptions} {...register('status')} />
+        <SegmentedControl
+          label={t.tasks.priority}
+          options={priorityOptions}
+          {...register('priority')}
+        />
         <TextField
-          label="Due date"
+          label={t.tasks.dueDate}
           type="date"
           max="9999-12-31"
-          error={errors.dueDate?.message}
+          error={describeFieldError(errors.dueDate, t.tasks.dueDate, t)}
           {...register('dueDate')}
         />
       </div>

@@ -1,13 +1,15 @@
 import { IconButton } from './Button';
 import { AlertIcon, CheckCircleIcon, CloseIcon } from './icons';
 import { useToastStore } from './toast-store';
+import { useMessages } from '@/shared/i18n';
 
 export function Toaster() {
+  const t = useMessages();
   const { toasts, dismiss } = useToastStore();
   return (
     <div
       role="status"
-      aria-label="Notifications"
+      aria-label={t.app.notifications}
       className="pointer-events-none fixed inset-x-4 bottom-4 z-20 flex flex-col items-end gap-2"
     >
       {toasts.map(({ id, kind, message }) => (
@@ -21,7 +23,7 @@ export function Toaster() {
             <AlertIcon className="shrink-0 text-danger" />
           )}
           <p>{message}</p>
-          <IconButton label="Dismiss notification" onClick={() => dismiss(id)}>
+          <IconButton label={t.app.dismissNotification} onClick={() => dismiss(id)}>
             <CloseIcon />
           </IconButton>
         </div>

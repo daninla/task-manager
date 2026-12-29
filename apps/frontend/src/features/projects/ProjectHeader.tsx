@@ -7,13 +7,15 @@ import { ButtonLink } from '@/shared/ui/Button';
 import { PencilIcon } from '@/shared/ui/icons';
 import { showToast } from '@/shared/ui/toast-store';
 import { DeleteProjectButton } from './DeleteProjectButton';
+import { useMessages } from '@/shared/i18n';
 
 export function ProjectHeader({ project }: { project: Project }) {
+  const t = useMessages();
   const navigate = useNavigate();
   const { data: projects = [] } = useProjects();
 
   const handleDeleted = () => {
-    showToast('success', 'Project deleted');
+    showToast('success', t.projects.deleted);
     const next = projects.find(({ id }) => id !== project.id);
     // Synchronous, so the deleted project never flashes as "not found".
     void navigate(next ? paths.project(next.id) : paths.home, { replace: true, flushSync: true });
@@ -37,7 +39,7 @@ export function ProjectHeader({ project }: { project: Project }) {
       <div className="-ml-3.5 flex shrink-0 gap-1 sm:-mr-3.5 sm:ml-0 sm:pt-1">
         <ButtonLink to={paths.editProject(project.id)} variant="ghost">
           <PencilIcon />
-          Edit
+          {t.common.edit}
         </ButtonLink>
         <DeleteProjectButton project={project} onDeleted={handleDeleted} />
       </div>

@@ -9,36 +9,45 @@
   --text-ui: 0.8125rem;
   --text-ui--line-height: 1.25rem;
 
-  /* Graphite layers, from the page background up. */
-  --color-canvas: #0b0b0e;
-  --color-surface: #131318;
-  --color-raised: #1c1c23;
-  --color-hover: #24242d;
-  --color-line: #26262f;
-  --color-line-strong: #6c6c7c;
+  /* Every pair is light-dark(light, dark). Layers go from the page background up. */
+  --color-canvas: light-dark(#f3f3f7, #0b0b0e);
+  --color-surface: light-dark(#ffffff, #131318);
+  --color-raised: light-dark(#ebebf1, #1c1c23);
+  --color-hover: light-dark(#dedee8, #24242d);
+  --color-line: light-dark(#dcdce5, #26262f);
+  --color-line-strong: light-dark(#7a7a8a, #6c6c7c);
 
-  --color-fg: #ededf2;
-  --color-muted: #a1a1b0;
+  --color-fg: light-dark(#1a1a22, #ededf2);
+  --color-muted: light-dark(#5b5b69, #a1a1b0);
 
-  /* Accent: a pale iris that carries dark text. */
-  --color-accent: #b9b4ff;
-  --color-accent-hover: #cbc7ff;
-  --color-accent-fg: #17152b;
+  /* Accent: iris. Deep with white text in light, pale with dark text in dark. */
+  --color-accent: light-dark(#5548c8, #b9b4ff);
+  --color-accent-hover: light-dark(#463ab1, #cbc7ff);
+  --color-accent-fg: light-dark(#ffffff, #17152b);
 
-  --color-danger: #ff8f8f;
+  --color-danger: light-dark(#b3222b, #ff8f8f);
   --color-danger-solid: #b8383f;
   --color-danger-hover: #c8474e;
-  --color-warning: #f0c05a;
-  --color-success: #63cf9b;
-  --color-high: #ff9d6e;
+  --color-warning: light-dark(#8f5f00, #f0c05a);
+  --color-success: light-dark(#157347, #63cf9b);
+  --color-high: light-dark(#b04410, #ff9d6e);
 
-  --shadow-popover: 0 16px 48px -12px rgb(0 0 0 / 0.7);
+  --shadow-popover: 0 16px 48px -12px light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.7));
 }
 
 @layer base {
+  /* `color-scheme` alone switches the palette, native controls and scrollbars. */
   html {
-    color-scheme: dark;
+    color-scheme: light dark;
     accent-color: var(--color-accent);
+  }
+
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
   }
 
   body {

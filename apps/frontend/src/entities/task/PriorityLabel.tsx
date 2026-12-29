@@ -1,6 +1,6 @@
 import type { TaskPriority } from '@task-manager/shared';
 import { SignalIcon } from '@/shared/ui/icons';
-import { PRIORITY_LABELS } from './labels';
+import { useMessages } from '@/shared/i18n';
 
 const PRIORITY_STYLE = {
   LOW: { level: 1, className: 'text-muted' },
@@ -14,11 +14,12 @@ export function PriorityIcon({ priority }: { priority: TaskPriority }) {
 }
 
 export function PriorityLabel({ priority }: { priority: TaskPriority }) {
+  const t = useMessages();
   return (
     <span className="inline-flex items-center gap-2 text-muted">
       <PriorityIcon priority={priority} />
-      <span className="sr-only">Priority:</span>
-      {PRIORITY_LABELS[priority]}
+      <span className="sr-only">{t.tasks.priority}:</span>
+      {t.tasks.priorities[priority]}
     </span>
   );
 }

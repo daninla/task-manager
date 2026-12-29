@@ -1,6 +1,7 @@
 import type { FormEventHandler, ReactNode } from 'react';
 import { Button, ButtonLink } from './Button';
 import { AlertIcon } from './icons';
+import { useMessages } from '@/shared/i18n';
 
 interface FormLayoutProps {
   onSubmit: FormEventHandler<HTMLFormElement>;
@@ -20,6 +21,7 @@ export function FormLayout({
   error,
   children,
 }: FormLayoutProps) {
+  const t = useMessages();
   return (
     <form onSubmit={onSubmit} className="flex max-w-2xl flex-col gap-6">
       {error && (
@@ -34,10 +36,10 @@ export function FormLayout({
       {children}
       <div className="flex gap-2 border-t border-line pt-5">
         <Button type="submit" variant="primary" disabled={isSubmitting}>
-          {isSubmitting ? 'Saving…' : submitLabel}
+          {isSubmitting ? t.common.saving : submitLabel}
         </Button>
         <ButtonLink to={cancelTo} variant="ghost">
-          Cancel
+          {t.common.cancel}
         </ButtonLink>
       </div>
     </form>

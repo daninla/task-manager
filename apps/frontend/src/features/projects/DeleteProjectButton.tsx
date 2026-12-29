@@ -4,6 +4,7 @@ import { Button } from '@/shared/ui/Button';
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
 import { TrashIcon } from '@/shared/ui/icons';
 import { useDeleteProject } from './mutations';
+import { useMessages } from '@/shared/i18n';
 
 interface DeleteProjectButtonProps {
   project: Project;
@@ -11,6 +12,7 @@ interface DeleteProjectButtonProps {
 }
 
 export function DeleteProjectButton({ project, onDeleted }: DeleteProjectButtonProps) {
+  const t = useMessages();
   const [isOpen, setIsOpen] = useState(false);
   const deleteProject = useDeleteProject(project.id);
 
@@ -27,22 +29,21 @@ export function DeleteProjectButton({ project, onDeleted }: DeleteProjectButtonP
     <>
       <Button variant="ghost" onClick={() => setIsOpen(true)}>
         <TrashIcon />
-        Delete
+        {t.common.delete}
       </Button>
       {isOpen && (
         <ConfirmDialog
-          title="Delete project?"
-          confirmLabel="Delete project"
+          title={t.projects.deleteTitle}
+          confirmLabel={t.projects.deleteConfirm}
           isPending={deleteProject.isPending}
-          error={deleteProject.error?.message}
+          error={deleteProject.error}
           onConfirm={() => void handleConfirm()}
           onClose={() => {
             deleteProject.reset();
             setIsOpen(false);
           }}
         >
-          <strong className="font-medium text-fg">{project.name}</strong> and all of its tasks will
-          be permanently deleted. This cannot be undone.
+          <strong className="font-medium text-fg">{project.name}</strong> {t.projects.deleteWarning}
         </ConfirmDialog>
       )}
     </>

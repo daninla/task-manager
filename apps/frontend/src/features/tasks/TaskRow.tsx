@@ -6,14 +6,16 @@ import { paths } from '@/shared/config/paths';
 import { IconButton, IconButtonLink } from '@/shared/ui/Button';
 import { PencilIcon, TrashIcon } from '@/shared/ui/icons';
 import { StatusSelect } from './StatusSelect';
+import { useMessages } from '@/shared/i18n';
 
 export function TaskRow({ task, onDelete }: { task: Task; onDelete: () => void }) {
+  const t = useMessages();
   // Carries the active filters to the edit page and back.
   const { search } = useLocation();
   const editPath = paths.editTask(task.projectId, task.id, search);
 
   return (
-    <li className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-2 py-2 transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-raised/60 md:grid-cols-[auto_1fr_5.5rem_11.5rem_auto]">
+    <li className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-2 py-2 transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-raised/60 md:grid-cols-[auto_1fr_5.5rem_13rem_auto]">
       <Link
         to={editPath}
         className={`min-w-0 rounded px-2 font-medium [overflow-wrap:anywhere] underline-offset-4 hover:underline md:order-2 md:px-0 ${
@@ -23,10 +25,10 @@ export function TaskRow({ task, onDelete }: { task: Task; onDelete: () => void }
         {task.title}
       </Link>
       <div className="flex md:order-5">
-        <IconButtonLink to={editPath} label={`Edit ${task.title}`}>
+        <IconButtonLink to={editPath} label={t.tasks.editNamed(task.title)}>
           <PencilIcon />
         </IconButtonLink>
-        <IconButton label={`Delete ${task.title}`} onClick={onDelete}>
+        <IconButton label={t.tasks.deleteNamed(task.title)} onClick={onDelete}>
           <TrashIcon />
         </IconButton>
       </div>

@@ -1,19 +1,21 @@
 import { ButtonLink } from '@/shared/ui/Button';
 import { Message } from '@/shared/ui/feedback';
+import { useMessages } from '@/shared/i18n';
 
 export function UnexpectedErrorPage() {
+  const t = useMessages();
   return (
     <main>
       <Message
-        title="Something went wrong"
+        title={t.errors.crashTitle}
         headingLevel={1}
         action={
           <ButtonLink to="/" reloadDocument>
-            Reload the app
+            {t.errors.reloadApp}
           </ButtonLink>
         }
       >
-        The page crashed unexpectedly. Your saved data is not affected.
+        {t.errors.crashText}
       </Message>
     </main>
   );

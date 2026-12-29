@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { ArrowLeftIcon } from './icons';
+import { useMessages } from '@/shared/i18n';
 
 /** Heading of a create/edit page with a way back to the project. */
 export function PageHeader({
@@ -9,9 +10,10 @@ export function PageHeader({
   title: string;
   back?: { to: string; label: string };
 }) {
+  const t = useMessages();
   return (
     <header className="mb-8">
-      <title>{`${title} · Task Manager`}</title>
+      <title>{`${title} · ${t.app.name}`}</title>
       {back && (
         <Link
           to={back.to}

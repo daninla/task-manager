@@ -92,7 +92,7 @@ describe('forms', () => {
   it('shows server errors next to the field, or above the form', async () => {
     const responses = [
       Response.json(
-        { message: 'Validation failed', details: [{ path: 'name', message: 'Name is taken' }] },
+        { message: 'Validation failed', details: [{ path: 'name', message: 'Rejected' }] },
         { status: 400 },
       ),
       Response.json({ message: 'Something went wrong' }, { status: 500 }),
@@ -104,7 +104,7 @@ describe('forms', () => {
     const { user } = renderApp('/projects/new');
     await user.type(screen.getByLabelText('Name'), 'Website');
     await user.click(screen.getByRole('button', { name: 'Create project' }));
-    expect(await screen.findByText('Name is taken')).toBeVisible();
+    expect(await screen.findByText('Name is not valid')).toBeVisible();
     await user.click(screen.getByRole('button', { name: 'Create project' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong');
   });

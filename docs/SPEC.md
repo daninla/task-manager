@@ -32,8 +32,8 @@ Build a small full-stack task management application that lets users manage proj
 ### Dashboard and UX
 - Dashboard shows the projects navigation and tasks for the selected project.
 - Task presentation is a compact list, not Kanban.
-- Dark-only, Linear-inspired visual direction.
-- English interface and seed data.
+- Linear-inspired visual direction with light, dark and system themes.
+- English and Ukrainian interface; English seed data.
 - Responsive behavior for desktop, tablet, and mobile.
 - Clear loading, empty, error, validation, success, and destructive-confirmation states.
 - Project and task create/edit experiences use dedicated routes/pages, not modals.
@@ -52,7 +52,6 @@ Build a small full-stack task management application that lets users manage proj
 - No Swagger/OpenAPI UI.
 - No task search.
 - No Kanban view.
-- No light theme.
 
 ## Acceptance criteria
 - [x] User can create, view, update, and delete a project.

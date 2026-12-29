@@ -131,7 +131,9 @@ describe('task list', () => {
     const { user } = renderApp('/projects/p1');
     const select = await screen.findByLabelText('Status of A');
     await user.selectOptions(select, 'Done');
-    expect(await screen.findByText('Status not changed. Task not found')).toBeVisible();
+    expect(
+      await screen.findByText('Status not changed. It no longer exists. It may have been deleted.'),
+    ).toBeVisible();
     expect(select).toHaveValue('TODO');
   });
 });

@@ -27,6 +27,6 @@ describe('calendar dates across timezones', () => {
   ])('uses the local day in %s', (tz, today) => {
     vi.stubEnv('TZ', tz);
     expect(todayIsoDate(new Date('2027-01-15T05:00:00Z'))).toBe(today);
-    expect(formatIsoDate('2027-01-15')).toBe('Jan 15, 2027');
+    expect(formatIsoDate('2027-01-15', 'en')).toBe('Jan 15, 2027');
   });
 });

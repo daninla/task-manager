@@ -6,11 +6,14 @@ import { RouterProvider } from 'react-router/dom';
 import { createQueryClient } from './query-client';
 import { routes } from './routes';
 import './styles.css';
+import { syncPreferencesWithDocument } from '@/shared/preferences/store';
 
 const root = document.getElementById('root');
 if (!root) {
   throw new Error('Root element is missing');
 }
+
+syncPreferencesWithDocument();
 
 createRoot(root).render(
   <StrictMode>

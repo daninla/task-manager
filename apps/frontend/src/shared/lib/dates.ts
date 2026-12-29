@@ -6,7 +6,11 @@ export function todayIsoDate(now = new Date()): string {
   return `${year}-${month}-${day}`;
 }
 
-// The ISO day is parsed as UTC midnight, so it must be formatted in UTC as well.
-const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
-
-export const formatIsoDate = (isoDate: string) => dateFormat.format(new Date(isoDate));
+/** The ISO day is parsed as UTC midnight, so it must be formatted in UTC as well. */
+export const formatIsoDate = (isoDate: string, language: string): string =>
+  new Date(isoDate).toLocaleDateString(language, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });

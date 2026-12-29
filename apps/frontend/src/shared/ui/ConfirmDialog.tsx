@@ -1,12 +1,13 @@
 import { type ReactNode, useLayoutEffect, useId, useRef } from 'react';
 import { Button } from './Button';
+import { describeError, useMessages } from '@/shared/i18n';
 
 interface ConfirmDialogProps {
   title: string;
   children: ReactNode;
   confirmLabel: string;
   isPending: boolean;
-  error?: string;
+  error: Error | null;
   onConfirm: () => void;
   onClose: () => void;
 }
@@ -21,6 +22,7 @@ export function ConfirmDialog({
   onConfirm,
   onClose,
 }: ConfirmDialogProps) {
+  const t = useMessages();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descriptionId = useId();
@@ -61,15 +63,15 @@ export function ConfirmDialog({
       </div>
       {error && (
         <p role="alert" className="mt-3 text-danger">
-          {error}
+          {describeError(error, t)}
         </p>
       )}
       <div className="mt-6 flex justify-end gap-2">
         <Button variant="ghost" autoFocus onClick={onClose} disabled={isPending}>
-          Cancel
+          {t.common.cancel}
         </Button>
         <Button variant="danger" onClick={onConfirm} disabled={isPending}>
-          {isPending ? 'Deleting…' : confirmLabel}
+          {isPending ? t.common.deleting : confirmLabel}
         </Button>
       </div>
     </dialog>

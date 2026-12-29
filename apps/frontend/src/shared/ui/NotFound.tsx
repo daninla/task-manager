@@ -1,18 +1,20 @@
 import { paths } from '@/shared/config/paths';
 import { ButtonLink } from './Button';
 import { Message } from './feedback';
+import { useMessages } from '@/shared/i18n';
 
-export function NotFound({ resource = 'Page' }: { resource?: 'Page' | 'Project' | 'Task' }) {
-  const title = `${resource} not found`;
+export function NotFound({ resource = 'page' }: { resource?: 'page' | 'project' | 'task' }) {
+  const t = useMessages();
+  const title = t.notFound[resource];
   return (
     <>
-      <title>{`${title} · Task Manager`}</title>
+      <title>{`${title} · ${t.app.name}`}</title>
       <Message
         title={title}
         headingLevel={1}
-        action={<ButtonLink to={paths.home}>Go to dashboard</ButtonLink>}
+        action={<ButtonLink to={paths.home}>{t.notFound.goHome}</ButtonLink>}
       >
-        It may have been deleted, or the link is incorrect.
+        {t.notFound.text}
       </Message>
     </>
   );

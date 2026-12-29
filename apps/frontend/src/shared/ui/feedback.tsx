@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Button } from './Button';
+import { describeError, useMessages } from '@/shared/i18n';
 
 interface MessageProps {
   title: string;
@@ -47,10 +48,11 @@ export function ErrorMessage({
   error: Error;
   onRetry: () => void;
 }) {
+  const t = useMessages();
   return (
     <div role="alert">
-      <Message title={title} action={<Button onClick={onRetry}>Try again</Button>}>
-        {error.message}
+      <Message title={title} action={<Button onClick={onRetry}>{t.common.tryAgain}</Button>}>
+        {describeError(error, t)}
       </Message>
     </div>
   );

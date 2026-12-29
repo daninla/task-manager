@@ -6,8 +6,10 @@ import { paths } from '@/shared/config/paths';
 import { isEmpty } from '@/shared/lib/pick-dirty';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { showToast } from '@/shared/ui/toast-store';
+import { useMessages } from '@/shared/i18n';
 
 export function EditProjectPage() {
+  const t = useMessages();
   const navigate = useNavigate();
   const project = useCurrentProject();
   const updateProject = useUpdateProject(project.id);
@@ -15,15 +17,15 @@ export function EditProjectPage() {
 
   return (
     <>
-      <PageHeader title="Edit project" back={{ to: projectPath, label: project.name }} />
+      <PageHeader title={t.projects.edit} back={{ to: projectPath, label: project.name }} />
       <ProjectForm
         project={project}
-        submitLabel="Save changes"
+        submitLabel={t.common.saveChanges}
         cancelTo={projectPath}
         onSubmit={async (_values, changes) => {
           if (!isEmpty(changes)) {
             await updateProject.mutateAsync(changes);
-            showToast('success', 'Project updated');
+            showToast('success', t.projects.updated);
           }
           await navigate(projectPath);
         }}

@@ -11,6 +11,7 @@ import { applyServerError } from '@/shared/lib/form-errors';
 import { pickDirty } from '@/shared/lib/pick-dirty';
 import { TextAreaField, TextField } from '@/shared/ui/fields';
 import { FormLayout } from '@/shared/ui/FormLayout';
+import { describeError, describeFieldError, useMessages } from '@/shared/i18n';
 
 interface ProjectFormProps {
   /** Initial values; omit to create a new project. */
@@ -22,6 +23,7 @@ interface ProjectFormProps {
 }
 
 export function ProjectForm({ project, submitLabel, cancelTo, onSubmit }: ProjectFormProps) {
+  const t = useMessages();
   const {
     register,
     handleSubmit,
@@ -36,7 +38,7 @@ export function ProjectForm({ project, submitLabel, cancelTo, onSubmit }: Projec
     try {
       await onSubmit(values, pickDirty(values, dirtyFields));
     } catch (error) {
-      applyServerError(error, ['name', 'description'], setError);
+      applyServerError(error, describeError(error, t), ['name', 'description'], setError);
     }
   });
 
@@ -49,18 +51,18 @@ export function ProjectForm({ project, submitLabel, cancelTo, onSubmit }: Projec
       error={errors.root?.message}
     >
       <TextField
-        label="Name"
+        label={t.projects.name}
         required
-        placeholder="Website redesign"
+        placeholder={t.projects.namePlaceholder}
         autoComplete="off"
         maxLength={PROJECT_NAME_MAX_LENGTH}
-        error={errors.name?.message}
+        error={describeFieldError(errors.name, t.projects.name, t)}
         {...register('name')}
       />
       <TextAreaField
-        label="Description"
-        placeholder="What is this project about?"
-        error={errors.description?.message}
+        label={t.common.description}
+        placeholder={t.projects.descriptionPlaceholder}
+        error={describeFieldError(errors.description, t.common.description, t)}
         {...register('description')}
       />
     </FormLayout>
