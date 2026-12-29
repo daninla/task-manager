@@ -1,62 +1,45 @@
 import type { Task } from '@task-manager/shared';
-import { useLocation, useNavigate, useParams } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { useCurrentProject } from '@/entities/project/current-project';
-import { useTask } from '@/entities/task/queries';
 import { useUpdateTask } from '@/features/tasks/mutations';
 import { TaskForm } from '@/features/tasks/TaskForm';
-import { ApiError } from '@/shared/api/client';
 import { paths } from '@/shared/config/paths';
 import { useMessages } from '@/shared/i18n';
 import { isEmpty } from '@/shared/lib/pick-dirty';
-import { ErrorMessage, LoadingRows } from '@/shared/ui/feedback';
-import { NotFound } from '@/shared/ui/NotFound';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { showToast } from '@/shared/ui/toast-store';
+import { TaskLoader } from './TaskLoader';
 
 export function EditTaskPage() {
-  const t = useMessages();
-  const { taskId = '' } = useParams();
-  const project = useCurrentProject();
-  const { data: task, error, refetch } = useTask(taskId);
-
-  if (task) {
-    return task.projectId === project.id ? (
-      <EditTask key={task.id} task={task} />
-    ) : (
-      <NotFound resource="task" />
-    );
-  }
-  if (error instanceof ApiError && error.isClientError) {
-    return <NotFound resource="task" />;
-  }
-  return error ? (
-    <ErrorMessage title={t.tasks.loadOneFailed} error={error} onRetry={() => void refetch()} />
-  ) : (
-    <LoadingRows label={t.tasks.loadingOne} />
-  );
+  return <TaskLoader>{(task) => <EditTask key={task.id} task={task} />}</TaskLoader>;
 }
 
 function EditTask({ task }: { task: Task }) {
   const t = useMessages();
   const navigate = useNavigate();
-  const { search } = useLocation();
+  const { search, state } = useLocation();
   const project = useCurrentProject();
   const updateTask = useUpdateTask(task);
-  const listPath = paths.project(project.id, search);
+
+  // Back to where the pencil was clicked: the task page or the list.
+  const fromTask = (state as { fromTask?: boolean } | null)?.fromTask;
+  const back = fromTask
+    ? { to: paths.task(project.id, task.id, search), label: task.title }
+    : { to: paths.project(project.id, search), label: project.name };
 
   return (
     <>
-      <PageHeader title={t.tasks.edit} back={{ to: listPath, label: project.name }} />
+      <PageHeader title={t.tasks.edit} back={back} />
       <TaskForm
         task={task}
         submitLabel={t.common.saveChanges}
-        cancelTo={listPath}
+        cancelTo={back.to}
         onSubmit={async (_values, changes) => {
           if (!isEmpty(changes)) {
             await updateTask.mutateAsync(changes);
             showToast('success', t.tasks.updated);
           }
-          await navigate(listPath);
+          await navigate(back.to);
         }}
       />
     </>

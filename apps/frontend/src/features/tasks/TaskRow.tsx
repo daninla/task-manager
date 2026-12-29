@@ -10,14 +10,14 @@ import { StatusSelect } from './StatusSelect';
 
 export function TaskRow({ task, onDelete }: { task: Task; onDelete: () => void }) {
   const t = useMessages();
-  // Carries the active filters to the edit page and back.
+  // Carries the active filters to the task pages and back.
   const { search } = useLocation();
   const editPath = paths.editTask(task.projectId, task.id, search);
 
   return (
     <li className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-2 py-2 transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-raised/60 md:grid-cols-[auto_1fr_5.5rem_13rem_auto]">
       <Link
-        to={editPath}
+        to={paths.task(task.projectId, task.id, search)}
         className={`min-w-0 rounded px-2 font-medium [overflow-wrap:anywhere] underline-offset-4 hover:underline md:order-2 md:px-0 ${
           task.status === 'DONE' ? 'text-muted line-through decoration-line-strong' : ''
         }`}

@@ -67,6 +67,7 @@ export const en = {
     priority: 'Priority',
     priorities: { LOW: 'Low', MEDIUM: 'Medium', HIGH: 'High' },
     dueDate: 'Due date',
+    noDescription: 'No description',
     noDueDate: 'No due date',
     overdue: 'Overdue',
     created: 'Task created',

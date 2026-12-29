@@ -6,6 +6,7 @@ import { EditTaskPage } from '@/pages/EditTaskPage';
 import { HomePage } from '@/pages/HomePage';
 import { ProjectLayout } from '@/pages/ProjectLayout';
 import { ProjectPage } from '@/pages/ProjectPage';
+import { TaskPage } from '@/pages/TaskPage';
 import { UnexpectedErrorPage } from '@/pages/UnexpectedErrorPage';
 import { NotFound } from '@/shared/ui/NotFound';
 import { AppShell } from './AppShell';
@@ -25,6 +26,7 @@ export const routes: RouteObject[] = [
           { index: true, element: <ProjectPage /> },
           { path: 'edit', element: <EditProjectPage /> },
           { path: 'tasks/new', element: <CreateTaskPage /> },
+          { path: 'tasks/:taskId', element: <TaskPage /> },
           { path: 'tasks/:taskId/edit', element: <EditTaskPage /> },
         ],
       },

@@ -223,3 +223,27 @@ test('remembers the chosen language and theme', async ({ page, request }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'uk');
   expect(await background()).toBe(light);
 });
+
+test('opens a task to read it and edits it only through the pencil', async ({ page, request }) => {
+  const projectId = await createProject(request, 'Details');
+  await createTask(request, projectId, { title: 'Alpha', description: 'Read me first' });
+  await page.goto(`/projects/${projectId}?status=TODO`);
+
+  await page.getByRole('link', { name: 'Alpha', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Alpha', level: 1 })).toBeVisible();
+  await expect(page.getByText('Read me first')).toBeVisible();
+  await expect(page.getByRole('textbox')).toHaveCount(0);
+  await page.getByLabel('Status of Alpha').selectOption('In progress');
+  await expect(page.getByLabel('Status of Alpha')).toHaveAttribute('aria-busy', 'false');
+  await page.reload();
+  await expect(page.getByLabel('Status of Alpha')).toHaveValue('IN_PROGRESS');
+
+  await page.getByRole('link', { name: 'Edit', exact: true }).click();
+  await page.getByRole('textbox', { name: 'Description' }).fill('Updated text');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await expect(page.getByRole('heading', { name: 'Alpha', level: 1 })).toBeVisible();
+  await expect(page.getByText('Updated text')).toBeVisible();
+
+  await page.getByRole('main').getByRole('link', { name: 'Details' }).click();
+  await expect(page).toHaveURL(`/projects/${projectId}?status=TODO`);
+});

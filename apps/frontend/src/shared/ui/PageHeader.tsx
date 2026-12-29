@@ -1,14 +1,17 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useMessages } from '@/shared/i18n';
 import { ArrowLeftIcon } from './icons';
 
-/** Heading of a create/edit page with a way back to the project. */
+/** Page heading with an optional way back and an action on the right. */
 export function PageHeader({
   title,
   back,
+  action,
 }: {
   title: string;
   back?: { to: string; label: string };
+  action?: ReactNode;
 }) {
   const t = useMessages();
   return (
@@ -23,7 +26,12 @@ export function PageHeader({
           <span className="truncate">{back.label}</span>
         </Link>
       )}
-      <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+      <div className="flex items-start justify-between gap-4">
+        <h1 className="min-w-0 text-2xl font-semibold tracking-tight [overflow-wrap:anywhere]">
+          {title}
+        </h1>
+        {action && <div className="-mr-3.5 shrink-0">{action}</div>}
+      </div>
     </header>
   );
 }

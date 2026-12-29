@@ -64,6 +64,7 @@ Choices left open by the specification:
 - **Dependency overrides** in `pnpm-workspace.yaml` pull patched `effect` and `mysql2` into the Prisma CLI.
 - **Project routes share a layout** (`ProjectLayout`) that resolves the project and handles loading, failure and unknown IDs once for all nested pages.
 - **Forms are presentational**: they validate and report values, and pages decide which mutation to run. Edit pages send only changed fields.
+- **Viewing and editing a task are separate pages.** The title opens a read-only page where only the status can change; the pencil opens the form. Both load the task through `TaskLoader` and always refetch it, and the form returns to the page it was opened from.
 - **Layer boundaries** (`app → pages → features → entities → shared`) are checked by ESLint.
 - **Typeface**: Geist, self-hosted through `@fontsource-variable/geist`. It is the only visual dependency, covers Cyrillic, and avoids requests to a font CDN.
 - **Themes** replace the original dark-only scope. Each color token is a CSS `light-dark()` pair, so components have no theme-specific classes; `color-scheme` on `<html>` picks the side. A small script in `index.html` applies the saved theme before the first paint.

@@ -32,13 +32,20 @@ export function useUpdateTask({ id, projectId }: TaskRef) {
 
 export function useUpdateTaskStatus({ id, projectId }: TaskRef) {
   const t = useMessages();
+  const queryClient = useQueryClient();
+  const refreshLists = useRefreshTaskLists(projectId);
   return useMutation({
     // Quick successive changes run in order, so the last choice wins.
     scope: { id: `task-status-${id}` },
     mutationFn: (status: TaskStatus) => tasksApi.updateStatus(id, status),
     onError: (error) =>
       showToast('error', `${t.tasks.statusNotChanged} ${describeError(error, t)}`),
-    onSettled: useRefreshTaskLists(projectId),
+    // The status can be changed both in the list and on the task page.
+    onSettled: () =>
+      Promise.all([
+        refreshLists(),
+        queryClient.invalidateQueries({ queryKey: taskKeys.detail(id) }),
+      ]),
   });
 }
 

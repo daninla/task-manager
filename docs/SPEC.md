@@ -23,6 +23,7 @@ Build a small full-stack task management application that lets users manage proj
   - `priority` — `LOW`, `MEDIUM`, or `HIGH`; default `MEDIUM`.
   - `dueDate` — optional calendar date.
   - `projectId` — required.
+- View a task with its description and change its status on a dedicated page; editing opens only through the edit (pencil) action.
 - Create/edit tasks through dedicated pages.
 - Change status directly from the task list.
 - Filter the selected project's tasks by status and priority.

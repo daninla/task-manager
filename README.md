@@ -81,6 +81,7 @@ Decisions and version pins are explained in [docs/DECISIONS.md](docs/DECISIONS.m
 | `/`                                                                         | First project, or the empty state |
 | `/projects/new`, `/projects/:projectId/edit`                                | Project forms                     |
 | `/projects/:projectId?status=&priority=`                                    | Project with its task list        |
+| `/projects/:projectId/tasks/:taskId`                                        | Task details with status change   |
 | `/projects/:projectId/tasks/new`, `/projects/:projectId/tasks/:taskId/edit` | Task forms                        |
 
 ## API

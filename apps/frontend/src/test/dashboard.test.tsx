@@ -138,6 +138,50 @@ describe('task list', () => {
   });
 });
 
+describe('task page', () => {
+  it('shows the description and changes the status without opening the form', async () => {
+    let current = task({ id: 't1', title: 'Plan', description: 'First line' });
+    mockApi({
+      'GET /projects': () => Response.json([website]),
+      'GET /projects/p1/tasks': () => Response.json([current]),
+      'GET /tasks/t1': () => Response.json(current),
+      'PATCH /tasks/t1/status': ({ body }) => {
+        current = { ...current, ...(body as object) };
+        return Response.json(current);
+      },
+    });
+    const { user, router } = renderApp('/projects/p1?status=TODO');
+    await user.click(await screen.findByRole('link', { name: 'Plan' }));
+    expect(await screen.findByText('First line')).toBeVisible();
+    expect(router.state.location.pathname).toBe('/projects/p1/tasks/t1');
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+
+    const select = screen.getByLabelText('Status of Plan');
+    await user.selectOptions(select, 'Done');
+    await waitFor(() => expect(select).toHaveAttribute('aria-busy', 'false'));
+    expect(select).toHaveValue('DONE');
+    expect(screen.getByRole('link', { name: 'Website', current: false })).toHaveAttribute(
+      'href',
+      '/projects/p1?status=TODO',
+    );
+  });
+
+  it('opens the form with fresh values and returns to the task', async () => {
+    let title = 'Plan';
+    mockApi({
+      'GET /projects': () => Response.json([website]),
+      'GET /tasks/t1': () => Response.json(task({ id: 't1', title })),
+    });
+    const { user, router } = renderApp('/projects/p1/tasks/t1');
+    const edit = await screen.findByRole('link', { name: 'Edit' });
+    title = 'Renamed elsewhere';
+    await user.click(edit);
+    expect(await screen.findByLabelText('Title')).toHaveValue('Renamed elsewhere');
+    await user.click(screen.getByRole('link', { name: 'Cancel' }));
+    expect(router.state.location.pathname).toBe('/projects/p1/tasks/t1');
+  });
+});
+
 describe('project deletion', () => {
   it('warns about tasks and moves to a remaining project', async () => {
     mockProjectApi([]);

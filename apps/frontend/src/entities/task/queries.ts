@@ -21,7 +21,7 @@ export const useTasks = (projectId: string, filters: TaskFilters) =>
 export const useTask = (taskId: string) =>
   useQuery({
     queryKey: taskKeys.detail(taskId),
-    // Only the edit form reads it, and it must start from fresh values.
-    gcTime: 0,
+    // Always refetched on opening, so the edit form never starts from outdated values.
+    staleTime: 0,
     queryFn: ({ signal }) => tasksApi.get(taskId, signal),
   });

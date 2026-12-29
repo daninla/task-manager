@@ -68,6 +68,7 @@ export const uk: Messages = {
     priority: 'Пріоритет',
     priorities: { LOW: 'Низький', MEDIUM: 'Середній', HIGH: 'Високий' },
     dueDate: 'Термін',
+    noDescription: 'Без опису',
     noDueDate: 'Без терміну',
     overdue: 'Прострочено',
     created: 'Задачу створено',
