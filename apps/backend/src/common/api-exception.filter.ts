@@ -6,8 +6,9 @@ import {
   HttpException,
   Logger,
 } from '@nestjs/common';
-import type { ApiErrorBody, ApiErrorDetail } from '@task-manager/shared';
+import type { ApiErrorBody } from '@task-manager/shared';
 import type { Response } from 'express';
+import { ValidationException } from './validation.exception.js';
 
 /** Renders every failure as `ApiErrorBody`; unexpected errors are logged, never exposed. */
 @Catch()
@@ -28,8 +29,10 @@ export class ApiExceptionFilter implements ExceptionFilter {
     if (statusCode >= 500 || !(exception instanceof Error)) {
       return { statusCode, error, message: 'Something went wrong. Please try again.' };
     }
-    const details = getDetails(exception);
-    return { statusCode, error, message: exception.message, ...(details && { details }) };
+    const body = { statusCode, error, message: exception.message };
+    return exception instanceof ValidationException
+      ? { ...body, details: exception.details }
+      : body;
   }
 }
 
@@ -45,11 +48,4 @@ function getStatus(exception: unknown): number {
     }
   }
   return 500;
-}
-
-function getDetails(exception: Error): ApiErrorDetail[] | undefined {
-  const response = exception instanceof HttpException ? exception.getResponse() : undefined;
-  return typeof response === 'object' && 'details' in response
-    ? (response.details as ApiErrorDetail[])
-    : undefined;
 }

@@ -1,6 +1,7 @@
-import { BadRequestException, type PipeTransform } from '@nestjs/common';
+import type { PipeTransform } from '@nestjs/common';
 import { type ApiErrorDetail, idSchema } from '@task-manager/shared';
 import type { z } from 'zod';
+import { ValidationException } from './validation.exception.js';
 
 /** Validates and transforms one request part (body, query or a single route param). */
 export class ZodValidationPipe<TSchema extends z.ZodType> implements PipeTransform<
@@ -21,7 +22,7 @@ export class ZodValidationPipe<TSchema extends z.ZodType> implements PipeTransfo
       path: issue.path.join('.') || this.fallbackPath,
       message: issue.message,
     }));
-    throw new BadRequestException({ message: 'Validation failed', details });
+    throw new ValidationException(details);
   }
 }
 
