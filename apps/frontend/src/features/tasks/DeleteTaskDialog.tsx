@@ -1,0 +1,34 @@
+import type { Task } from '@task-manager/shared';
+import { ConfirmDialog } from '../../shared/ui/ConfirmDialog';
+import { showToast } from '../../shared/ui/toast-store';
+import { useDeleteTask } from './mutations';
+
+export function DeleteTaskDialog({ task, onClose }: { task: Task; onClose: () => void }) {
+  const deleteTask = useDeleteTask(task);
+
+  const confirm = async () => {
+    try {
+      await deleteTask.mutateAsync();
+    } catch {
+      return; // The dialog stays open and shows the mutation error.
+    }
+    onClose();
+    showToast('success', 'Task deleted');
+    // The button that opened the dialog is gone together with its row.
+    document.getElementById('main')?.focus();
+  };
+
+  return (
+    <ConfirmDialog
+      title="Delete task?"
+      confirmLabel="Delete task"
+      isPending={deleteTask.isPending}
+      error={deleteTask.error?.message}
+      onConfirm={() => void confirm()}
+      onClose={onClose}
+    >
+      <strong className="font-medium text-fg">{task.title}</strong> will be permanently deleted.
+      This cannot be undone.
+    </ConfirmDialog>
+  );
+}
