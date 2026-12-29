@@ -1,5 +1,6 @@
 import type { Task, TaskPriority, TaskStatus } from '@task-manager/shared';
 import { formatIsoDate } from '../../shared/lib/dates';
+import { useToday } from '../../shared/lib/useToday';
 import {
   AlertIcon,
   CheckCircleIcon,
@@ -39,10 +40,11 @@ export function PriorityLabel({ priority }: { priority: TaskPriority }) {
 }
 
 export function DueDate({ task }: { task: Pick<Task, 'dueDate' | 'status'> }) {
+  const today = useToday();
   if (!task.dueDate) {
     return <span className="text-muted">No due date</span>;
   }
-  const overdue = isOverdue(task);
+  const overdue = isOverdue(task, today);
   return (
     <span
       className={`inline-flex items-center gap-1.5 whitespace-nowrap ${overdue ? 'text-danger' : 'text-muted'}`}

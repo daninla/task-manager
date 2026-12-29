@@ -101,6 +101,11 @@ test('filters tasks and keeps the filters while editing', async ({ page, request
   await expect(page.getByRole('heading', { name: 'No matching tasks' })).toBeVisible();
   await page.getByRole('button', { name: 'Show all tasks' }).click();
   await expect(rows).toHaveCount(3);
+
+  await page.getByRole('button', { name: 'Delete Beta' }).click();
+  await page.getByRole('button', { name: 'Delete task' }).click();
+  await expect(rows).toHaveCount(2);
+  await expect(page.getByRole('main')).toBeFocused();
 });
 
 test('deleting the open project moves to a remaining one', async ({ page, request }) => {

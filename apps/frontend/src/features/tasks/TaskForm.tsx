@@ -11,6 +11,7 @@ import {
 import { useForm } from 'react-hook-form';
 import { PRIORITY_LABELS, STATUS_LABELS } from '../../entities/task/labels';
 import { applyServerError } from '../../shared/lib/form-errors';
+import { pickDirty } from '../../shared/lib/pick-dirty';
 import { SelectField, TextAreaField, TextField } from '../../shared/ui/fields';
 import { FormLayout } from '../../shared/ui/FormLayout';
 import { useSaveTask } from './mutations';
@@ -38,11 +39,15 @@ export function TaskForm({ projectId, task, cancelTo, onSaved }: TaskFormProps) 
       dueDate: task?.dueDate ?? '',
     },
   });
-  const { errors, isSubmitting } = formState;
+  const { errors, isSubmitting, dirtyFields, isDirty } = formState;
 
   const onSubmit = handleSubmit(async (input) => {
     try {
-      onSaved(await save.mutateAsync(input));
+      if (task && !isDirty) {
+        onSaved(task);
+        return;
+      }
+      onSaved(await save.mutateAsync(task ? pickDirty(input, dirtyFields) : input));
     } catch (error) {
       applyServerError(error, ['title', 'description', 'status', 'priority', 'dueDate'], setError);
     }

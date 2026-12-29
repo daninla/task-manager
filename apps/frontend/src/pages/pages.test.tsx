@@ -111,6 +111,17 @@ describe('task list', () => {
     );
   });
 
+  it('applies the last of several quick status changes', async () => {
+    const fetchMock = mockProjectApi([task({ id: 't1', title: 'A' })]);
+    const { user } = renderApp('/projects/p1');
+    const select = await screen.findByLabelText('Status of A');
+    await user.selectOptions(select, 'In progress');
+    await user.selectOptions(select, 'Done');
+    await waitFor(() => expect(select).toHaveAttribute('aria-busy', 'false'));
+    expect(select).toHaveValue('DONE');
+    expect(fetchMock.mock.calls.filter(([, init]) => init?.method === 'PATCH')).toHaveLength(2);
+  });
+
   it('restores the status and explains a failed change', async () => {
     mockApi({
       'GET /projects': () => Response.json([website]),
@@ -164,6 +175,24 @@ describe('forms', () => {
       priority: 'MEDIUM',
       dueDate: null,
     });
+  });
+
+  it('sends only edited fields when updating a task', async () => {
+    let patch: unknown;
+    mockApi({
+      'GET /projects': () => Response.json([website]),
+      'GET /projects/p1/tasks': () => Response.json([]),
+      'GET /tasks/t1': () => Response.json(task({ id: 't1', title: 'Plan' })),
+      'PATCH /tasks/t1': ({ body }) => {
+        patch = body;
+        return Response.json(task({ id: 't1', title: 'Plan', priority: 'HIGH' }));
+      },
+    });
+    const { user, router } = renderApp('/projects/p1/tasks/t1/edit');
+    await user.selectOptions(await screen.findByLabelText('Priority'), 'High');
+    await user.click(screen.getByRole('button', { name: 'Save changes' }));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/projects/p1'));
+    expect(patch).toEqual({ priority: 'HIGH' });
   });
 
   it('shows server errors next to the field, or above the form', async () => {

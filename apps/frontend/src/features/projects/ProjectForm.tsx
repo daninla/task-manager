@@ -8,6 +8,7 @@ import {
 } from '@task-manager/shared';
 import { useForm } from 'react-hook-form';
 import { applyServerError } from '../../shared/lib/form-errors';
+import { pickDirty } from '../../shared/lib/pick-dirty';
 import { TextAreaField, TextField } from '../../shared/ui/fields';
 import { FormLayout } from '../../shared/ui/FormLayout';
 import { useSaveProject } from './mutations';
@@ -28,11 +29,15 @@ export function ProjectForm({ project, cancelTo, onSaved }: ProjectFormProps) {
     resolver: zodResolver(createProjectSchema),
     defaultValues: { name: project?.name ?? '', description: project?.description ?? '' },
   });
-  const { errors, isSubmitting } = formState;
+  const { errors, isSubmitting, dirtyFields, isDirty } = formState;
 
   const onSubmit = handleSubmit(async (input) => {
     try {
-      onSaved(await save.mutateAsync(input));
+      if (project && !isDirty) {
+        onSaved(project);
+        return;
+      }
+      onSaved(await save.mutateAsync(project ? pickDirty(input, dirtyFields) : input));
     } catch (error) {
       applyServerError(error, ['name', 'description'], setError);
     }

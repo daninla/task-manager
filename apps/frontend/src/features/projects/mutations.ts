@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { CreateProjectInput, Project } from '@task-manager/shared';
+import type { CreateProjectInput, Project, UpdateProjectInput } from '@task-manager/shared';
 import { projectKeys } from '../../entities/project/queries';
 import { taskKeys } from '../../entities/task/queries';
 import { apiRequest } from '../../shared/api/client';
@@ -8,7 +8,7 @@ import { apiRequest } from '../../shared/api/client';
 export function useSaveProject(projectId?: string) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (body: CreateProjectInput) =>
+    mutationFn: (body: CreateProjectInput | UpdateProjectInput) =>
       projectId
         ? apiRequest<Project>(`/projects/${projectId}`, { method: 'PATCH', body })
         : apiRequest<Project>('/projects', { method: 'POST', body }),

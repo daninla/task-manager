@@ -56,7 +56,7 @@ function TaskRow({ task, onDelete }: { task: Task; onDelete: () => void }) {
           <TrashIcon />
         </button>
       </div>
-      <div className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem] md:contents">
+      <div className="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] md:contents">
         <span className="flex md:order-1">
           <StatusSelect task={task} />
         </span>
