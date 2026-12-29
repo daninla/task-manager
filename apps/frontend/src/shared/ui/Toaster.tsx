@@ -1,7 +1,7 @@
+import { useMessages } from '@/shared/i18n';
 import { IconButton } from './Button';
 import { AlertIcon, CheckCircleIcon, CloseIcon } from './icons';
 import { useToastStore } from './toast-store';
-import { useMessages } from '@/shared/i18n';
 
 export function Toaster() {
   const t = useMessages();

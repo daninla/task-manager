@@ -3,10 +3,10 @@ import { useCurrentProject } from '@/entities/project/current-project';
 import { useUpdateProject } from '@/features/projects/mutations';
 import { ProjectForm } from '@/features/projects/ProjectForm';
 import { paths } from '@/shared/config/paths';
+import { useMessages } from '@/shared/i18n';
 import { isEmpty } from '@/shared/lib/pick-dirty';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { showToast } from '@/shared/ui/toast-store';
-import { useMessages } from '@/shared/i18n';
 
 export function EditProjectPage() {
   const t = useMessages();

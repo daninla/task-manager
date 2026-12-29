@@ -1,9 +1,9 @@
 import type { Task } from '@task-manager/shared';
+import { useMessages } from '@/shared/i18n';
 import { formatIsoDate } from '@/shared/lib/dates';
 import { useToday } from '@/shared/lib/useToday';
-import { isOverdue } from './overdue';
-import { useMessages } from '@/shared/i18n';
 import { usePreferences } from '@/shared/preferences/store';
+import { isOverdue } from './overdue';
 
 export function DueDate({ task }: { task: Pick<Task, 'dueDate' | 'status'> }) {
   const t = useMessages();

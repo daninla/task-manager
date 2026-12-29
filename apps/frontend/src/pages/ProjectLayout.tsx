@@ -1,8 +1,8 @@
 import { Outlet, useParams } from 'react-router';
 import { useProjects } from '@/entities/project/queries';
+import { useMessages } from '@/shared/i18n';
 import { ErrorMessage, LoadingRows } from '@/shared/ui/feedback';
 import { NotFound } from '@/shared/ui/NotFound';
-import { useMessages } from '@/shared/i18n';
 
 /**
  * Loads the project from the URL once for all nested pages, which read it with

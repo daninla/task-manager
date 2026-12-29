@@ -1,6 +1,6 @@
 import type { TaskPriority } from '@task-manager/shared';
-import { SignalIcon } from '@/shared/ui/icons';
 import { useMessages } from '@/shared/i18n';
+import { SignalIcon } from '@/shared/ui/icons';
 
 const PRIORITY_STYLE = {
   LOW: { level: 1, className: 'text-muted' },

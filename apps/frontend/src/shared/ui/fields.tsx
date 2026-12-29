@@ -1,13 +1,12 @@
 import { type ComponentProps, type ReactNode, useId } from 'react';
-import { AlertIcon, ChevronIcon } from './icons';
 import { useMessages } from '@/shared/i18n';
+import { AlertIcon, ChevronIcon } from './icons';
 
 const controlClass =
   'w-full rounded-lg border border-line-strong/70 bg-canvas px-3 text-fg transition-colors placeholder:text-muted hover:border-line-strong aria-invalid:border-danger pointer-coarse:text-base';
 
 interface FieldProps {
   label: string;
-  hint?: string;
   error?: string;
   required?: boolean;
 }
@@ -19,10 +18,9 @@ interface ControlProps {
   'aria-describedby': string | undefined;
 }
 
-/** Label, control, hint and validation message wired together for assistive technology. */
+/** Label, control and validation message wired together for assistive technology. */
 function Field({
   label,
-  hint,
   error,
   required = false,
   children,
@@ -42,19 +40,13 @@ function Field({
         id,
         'aria-invalid': Boolean(error),
         'aria-required': required,
-        'aria-describedby': error || hint ? messageId : undefined,
+        'aria-describedby': error ? messageId : undefined,
       })}
-      {error ? (
+      {error && (
         <p id={messageId} className="flex items-center gap-1.5 text-ui text-danger">
           <AlertIcon className="shrink-0" />
           {error}
         </p>
-      ) : (
-        hint && (
-          <p id={messageId} className="text-ui text-muted">
-            {hint}
-          </p>
-        )
       )}
     </div>
   );
@@ -62,13 +54,12 @@ function Field({
 
 export function TextField({
   label,
-  hint,
   error,
   required,
   ...props
 }: FieldProps & ComponentProps<'input'>) {
   return (
-    <Field label={label} hint={hint} error={error} required={required}>
+    <Field label={label} error={error} required={required}>
       {(control) => (
         <input className={`${controlClass} h-10 pointer-coarse:h-11`} {...props} {...control} />
       )}
@@ -78,13 +69,12 @@ export function TextField({
 
 export function TextAreaField({
   label,
-  hint,
   error,
   required,
   ...props
 }: FieldProps & ComponentProps<'textarea'>) {
   return (
-    <Field label={label} hint={hint} error={error} required={required}>
+    <Field label={label} error={error} required={required}>
       {(control) => (
         <textarea
           className={`${controlClass} field-sizing-content max-h-96 min-h-32 py-2.5 leading-relaxed`}

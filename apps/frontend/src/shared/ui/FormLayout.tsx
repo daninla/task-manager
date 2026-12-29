@@ -1,7 +1,7 @@
 import type { FormEventHandler, ReactNode } from 'react';
+import { useMessages } from '@/shared/i18n';
 import { Button, ButtonLink } from './Button';
 import { AlertIcon } from './icons';
-import { useMessages } from '@/shared/i18n';
 
 interface FormLayoutProps {
   onSubmit: FormEventHandler<HTMLFormElement>;

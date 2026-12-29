@@ -3,10 +3,10 @@ import { Link, Outlet, useLocation } from 'react-router';
 import { PreferencesPanel } from '@/features/preferences/PreferencesPanel';
 import { ProjectNav } from '@/features/projects/ProjectNav';
 import { paths } from '@/shared/config/paths';
+import { useMessages } from '@/shared/i18n';
 import { IconButton } from '@/shared/ui/Button';
 import { CloseIcon, MenuIcon } from '@/shared/ui/icons';
 import { Toaster } from '@/shared/ui/Toaster';
-import { useMessages } from '@/shared/i18n';
 
 export function AppShell() {
   const t = useMessages();

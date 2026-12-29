@@ -1,6 +1,6 @@
 import { type ReactNode, useLayoutEffect, useId, useRef } from 'react';
-import { Button } from './Button';
 import { describeError, useMessages } from '@/shared/i18n';
+import { Button } from './Button';
 
 interface ConfirmDialogProps {
   title: string;

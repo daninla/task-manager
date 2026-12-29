@@ -26,7 +26,7 @@ const savedPreferencesSchema = z.object({
 export const usePreferences = create<Preferences>()(
   persist((): Preferences => ({ theme: 'dark', language: browserLanguage() }), {
     name: 'preferences',
-    merge: (saved, current) => ({ ...current, ...savedPreferencesSchema.parse(saved ?? {}) }),
+    merge: (saved) => savedPreferencesSchema.parse(saved ?? {}),
   }),
 );
 

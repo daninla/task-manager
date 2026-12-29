@@ -1,6 +1,6 @@
+import { useMessages } from '@/shared/i18n';
 import { ButtonLink } from '@/shared/ui/Button';
 import { Message } from '@/shared/ui/feedback';
-import { useMessages } from '@/shared/i18n';
 
 export function UnexpectedErrorPage() {
   const t = useMessages();

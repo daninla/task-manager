@@ -3,10 +3,10 @@ import { Link, useLocation } from 'react-router';
 import { DueDate } from '@/entities/task/DueDate';
 import { PriorityLabel } from '@/entities/task/PriorityLabel';
 import { paths } from '@/shared/config/paths';
+import { useMessages } from '@/shared/i18n';
 import { IconButton, IconButtonLink } from '@/shared/ui/Button';
 import { PencilIcon, TrashIcon } from '@/shared/ui/icons';
 import { StatusSelect } from './StatusSelect';
-import { useMessages } from '@/shared/i18n';
 
 export function TaskRow({ task, onDelete }: { task: Task; onDelete: () => void }) {
   const t = useMessages();

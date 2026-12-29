@@ -1,7 +1,7 @@
 import { paths } from '@/shared/config/paths';
+import { useMessages } from '@/shared/i18n';
 import { ButtonLink } from './Button';
 import { Message } from './feedback';
-import { useMessages } from '@/shared/i18n';
 
 export function NotFound({ resource = 'page' }: { resource?: 'page' | 'project' | 'task' }) {
   const t = useMessages();

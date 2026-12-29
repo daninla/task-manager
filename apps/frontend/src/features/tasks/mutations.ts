@@ -2,8 +2,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { CreateTaskInput, Task, TaskStatus, UpdateTaskInput } from '@task-manager/shared';
 import { tasksApi } from '@/entities/task/api';
 import { taskKeys } from '@/entities/task/queries';
-import { showToast } from '@/shared/ui/toast-store';
 import { describeError, useMessages } from '@/shared/i18n';
+import { showToast } from '@/shared/ui/toast-store';
 
 type TaskRef = Pick<Task, 'id' | 'projectId'>;
 

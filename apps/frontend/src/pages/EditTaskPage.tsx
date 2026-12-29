@@ -6,12 +6,12 @@ import { useUpdateTask } from '@/features/tasks/mutations';
 import { TaskForm } from '@/features/tasks/TaskForm';
 import { ApiError } from '@/shared/api/client';
 import { paths } from '@/shared/config/paths';
+import { useMessages } from '@/shared/i18n';
 import { isEmpty } from '@/shared/lib/pick-dirty';
 import { ErrorMessage, LoadingRows } from '@/shared/ui/feedback';
 import { NotFound } from '@/shared/ui/NotFound';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { showToast } from '@/shared/ui/toast-store';
-import { useMessages } from '@/shared/i18n';
 
 export function EditTaskPage() {
   const t = useMessages();

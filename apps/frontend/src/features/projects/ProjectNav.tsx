@@ -2,9 +2,9 @@ import { NavLink } from 'react-router';
 import { ProjectBadge } from '@/entities/project/ProjectBadge';
 import { useProjects } from '@/entities/project/queries';
 import { paths } from '@/shared/config/paths';
+import { useMessages } from '@/shared/i18n';
 import { LoadingRows } from '@/shared/ui/feedback';
 import { PlusIcon } from '@/shared/ui/icons';
-import { useMessages } from '@/shared/i18n';
 
 const itemClass =
   'flex h-9 items-center gap-2.5 rounded-lg px-2 text-muted transition-colors hover:bg-raised hover:text-fg aria-[current=page]:bg-raised aria-[current=page]:font-medium aria-[current=page]:text-fg pointer-coarse:h-11';

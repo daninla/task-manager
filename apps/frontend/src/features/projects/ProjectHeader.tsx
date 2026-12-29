@@ -3,11 +3,11 @@ import { useNavigate } from 'react-router';
 import { ProjectBadge } from '@/entities/project/ProjectBadge';
 import { useProjects } from '@/entities/project/queries';
 import { paths } from '@/shared/config/paths';
+import { useMessages } from '@/shared/i18n';
 import { ButtonLink } from '@/shared/ui/Button';
 import { PencilIcon } from '@/shared/ui/icons';
 import { showToast } from '@/shared/ui/toast-store';
 import { DeleteProjectButton } from './DeleteProjectButton';
-import { useMessages } from '@/shared/i18n';
 
 export function ProjectHeader({ project }: { project: Project }) {
   const t = useMessages();

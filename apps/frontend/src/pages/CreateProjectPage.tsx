@@ -2,9 +2,9 @@ import { useNavigate } from 'react-router';
 import { useCreateProject } from '@/features/projects/mutations';
 import { ProjectForm } from '@/features/projects/ProjectForm';
 import { paths } from '@/shared/config/paths';
+import { useMessages } from '@/shared/i18n';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { showToast } from '@/shared/ui/toast-store';
-import { useMessages } from '@/shared/i18n';
 
 export function CreateProjectPage() {
   const t = useMessages();

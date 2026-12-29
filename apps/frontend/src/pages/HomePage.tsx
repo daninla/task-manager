@@ -1,10 +1,10 @@
 import { Navigate } from 'react-router';
 import { useProjects } from '@/entities/project/queries';
 import { paths } from '@/shared/config/paths';
+import { useMessages } from '@/shared/i18n';
 import { ButtonLink } from '@/shared/ui/Button';
 import { ErrorMessage, LoadingRows, Message } from '@/shared/ui/feedback';
 import { PlusIcon } from '@/shared/ui/icons';
-import { useMessages } from '@/shared/i18n';
 
 export function HomePage() {
   const t = useMessages();

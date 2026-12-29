@@ -1,10 +1,10 @@
 import type { Project } from '@task-manager/shared';
 import { useState } from 'react';
+import { useMessages } from '@/shared/i18n';
 import { Button } from '@/shared/ui/Button';
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
 import { TrashIcon } from '@/shared/ui/icons';
 import { useDeleteProject } from './mutations';
-import { useMessages } from '@/shared/i18n';
 
 interface DeleteProjectButtonProps {
   project: Project;

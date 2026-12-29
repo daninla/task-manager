@@ -7,11 +7,11 @@ import {
   type ProjectFormValues,
 } from '@task-manager/shared';
 import { useForm } from 'react-hook-form';
+import { describeError, describeFieldError, useMessages } from '@/shared/i18n';
 import { applyServerError } from '@/shared/lib/form-errors';
 import { pickDirty } from '@/shared/lib/pick-dirty';
 import { TextAreaField, TextField } from '@/shared/ui/fields';
 import { FormLayout } from '@/shared/ui/FormLayout';
-import { describeError, describeFieldError, useMessages } from '@/shared/i18n';
 
 interface ProjectFormProps {
   /** Initial values; omit to create a new project. */

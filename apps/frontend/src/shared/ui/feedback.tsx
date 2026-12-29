@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { Button } from './Button';
 import { describeError, useMessages } from '@/shared/i18n';
+import { Button } from './Button';
 
 interface MessageProps {
   title: string;

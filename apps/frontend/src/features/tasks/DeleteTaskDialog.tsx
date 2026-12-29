@@ -1,10 +1,10 @@
 import type { Task } from '@task-manager/shared';
 import { flushSync } from 'react-dom';
+import { useMessages } from '@/shared/i18n';
 import { focusMain } from '@/shared/lib/focus';
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
 import { showToast } from '@/shared/ui/toast-store';
 import { useDeleteTask } from './mutations';
-import { useMessages } from '@/shared/i18n';
 
 export function DeleteTaskDialog({ task, onClose }: { task: Task; onClose: () => void }) {
   const t = useMessages();

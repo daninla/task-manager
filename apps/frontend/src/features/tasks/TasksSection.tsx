@@ -1,13 +1,13 @@
 import { useLocation } from 'react-router';
 import { useTasks } from '@/entities/task/queries';
 import { paths } from '@/shared/config/paths';
+import { useMessages } from '@/shared/i18n';
 import { Button, ButtonLink } from '@/shared/ui/Button';
 import { ErrorMessage, LoadingRows, Message } from '@/shared/ui/feedback';
 import { PlusIcon } from '@/shared/ui/icons';
 import { TaskFilterBar } from './TaskFilterBar';
 import { TaskList } from './TaskList';
 import { useTaskFilters } from './useTaskFilters';
-import { useMessages } from '@/shared/i18n';
 
 /** The filterable task list of one project, including its loading, empty and error states. */
 export function TasksSection({ projectId }: { projectId: string }) {

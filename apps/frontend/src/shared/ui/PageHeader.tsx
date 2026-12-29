@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
-import { ArrowLeftIcon } from './icons';
 import { useMessages } from '@/shared/i18n';
+import { ArrowLeftIcon } from './icons';
 
 /** Heading of a create/edit page with a way back to the project. */
 export function PageHeader({
