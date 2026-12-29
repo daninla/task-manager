@@ -1,0 +1,39 @@
+{
+  "name": "task-manager",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "pnpm build:shared && concurrently -k -n shared,api,web \"pnpm --filter @task-manager/shared dev\" \"pnpm --filter @task-manager/backend dev\" \"pnpm --filter @task-manager/frontend dev\"",
+    "build": "pnpm -r build",
+    "build:shared": "pnpm --filter @task-manager/shared build",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm build:shared && pnpm -r typecheck",
+    "test": "pnpm build:shared && pnpm -r test",
+    "test:integration": "pnpm build:shared && pnpm --filter @task-manager/backend test:integration",
+    "test:e2e": "pnpm build && playwright test",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter @task-manager/backend db:generate",
+    "db:migrate": "pnpm --filter @task-manager/backend db:migrate",
+    "db:deploy": "pnpm --filter @task-manager/backend db:deploy",
+    "db:seed": "pnpm build:shared && pnpm --filter @task-manager/backend db:seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24.19.5",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}
