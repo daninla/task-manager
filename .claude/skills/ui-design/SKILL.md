@@ -8,13 +8,13 @@ description: Use when designing or refining the dashboard visual system, respons
 Create an original interface inspired by Linear's restraint and density; do not copy proprietary branding or exact screens.
 
 ## Visual language
-- Dark graphite background with layered surfaces and subtle borders.
+- Neutral layered surfaces with subtle borders, in light and dark themes.
 - One restrained accent color for primary actions and focus.
 - Status and priority use consistent semantic colors; color is never the only signal.
 - Compact but readable task rows, strong typography hierarchy, intentional spacing.
 - Subtle hover/focus/pressed states; avoid gratuitous animation.
-- English labels and microcopy.
-- No light theme, gradients-as-decoration, or generic dashboard clutter.
+- English and Ukrainian labels and microcopy; layouts must fit both.
+- No gradients-as-decoration or generic dashboard clutter.
 
 ## Layout
 - Persistent project sidebar on desktop.

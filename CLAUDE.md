@@ -21,7 +21,8 @@ Build the Task Management Dashboard described in `docs/SPEC.md`. Read `docs/DECI
 - Keep frontend server state in TanStack Query. Zustand is only for genuinely shared client/UI state; local component state stays local.
 - Use native `fetch`; do not add Axios.
 - Prefer small dependencies and native platform features.
-- No authentication, Swagger, task search, Kanban, light theme, or unrelated features.
+- No authentication, Swagger, task search, Kanban, or unrelated features.
+- Keep all UI text in the `shared/i18n` dictionaries (English and Ukrainian) and all colors as `light-dark()` tokens in `app/styles.css`.
 - Use accessible semantic HTML, keyboard support, clear focus states, and responsive layouts.
 - Handle loading, empty, error, and success states.
 - Use UTC-safe persistence and date-only semantics for due dates; do not introduce time-of-day semantics where the product only asks for a calendar date.

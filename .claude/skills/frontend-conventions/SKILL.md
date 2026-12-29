@@ -15,4 +15,4 @@ description: Use when building or reviewing React pages, features, forms, API ca
 - Handle loading, empty, error, success, and destructive confirmation states.
 - Use dedicated routes for create/edit forms.
 - Support keyboard navigation, visible focus, labels, and accessible status/priority controls.
-- Maintain the dark-only compact list UI; do not add search or Kanban.
+- Maintain the compact list UI in both themes and languages; do not add search or Kanban.
