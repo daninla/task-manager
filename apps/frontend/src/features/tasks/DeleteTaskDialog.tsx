@@ -1,7 +1,8 @@
 import type { Task } from '@task-manager/shared';
 import { flushSync } from 'react-dom';
-import { ConfirmDialog } from '../../shared/ui/ConfirmDialog';
-import { showToast } from '../../shared/ui/toast-store';
+import { focusMain } from '@/shared/lib/focus';
+import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
+import { showToast } from '@/shared/ui/toast-store';
 import { useDeleteTask } from './mutations';
 
 export function DeleteTaskDialog({ task, onClose }: { task: Task; onClose: () => void }) {
@@ -17,7 +18,7 @@ export function DeleteTaskDialog({ task, onClose }: { task: Task; onClose: () =>
     flushSync(onClose);
     showToast('success', 'Task deleted');
     // The button that opened the dialog is gone together with its row.
-    document.getElementById('main')?.focus();
+    focusMain();
   };
 
   return (

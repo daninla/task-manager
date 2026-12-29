@@ -1,6 +1,5 @@
 import type { FormEventHandler, ReactNode } from 'react';
-import { Link } from 'react-router';
-import { buttonClass } from './button-styles';
+import { Button, ButtonLink } from './Button';
 
 interface FormLayoutProps {
   onSubmit: FormEventHandler<HTMLFormElement>;
@@ -29,12 +28,10 @@ export function FormLayout({
       )}
       {children}
       <div className="flex gap-2 pt-1">
-        <button type="submit" className={buttonClass.primary} disabled={isSubmitting}>
+        <Button type="submit" variant="primary" disabled={isSubmitting}>
           {isSubmitting ? 'Saving…' : submitLabel}
-        </button>
-        <Link to={cancelTo} className={buttonClass.secondary}>
-          Cancel
-        </Link>
+        </Button>
+        <ButtonLink to={cancelTo}>Cancel</ButtonLink>
       </div>
     </form>
   );

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import type { Task, TaskFilters } from '@task-manager/shared';
-import { apiRequest } from '../../shared/api/client';
+import type { TaskFilters } from '@task-manager/shared';
+import { tasksApi } from './api';
 
 export const taskKeys = {
   lists: (projectId: string) => ['tasks', 'list', projectId] as const,
@@ -12,10 +12,7 @@ export const taskKeys = {
 export const useTasks = (projectId: string, filters: TaskFilters) =>
   useQuery({
     queryKey: taskKeys.list(projectId, filters),
-    queryFn: ({ signal }) => {
-      const query = new URLSearchParams(filters).toString();
-      return apiRequest<Task[]>(`/projects/${projectId}/tasks${query && `?${query}`}`, { signal });
-    },
+    queryFn: ({ signal }) => tasksApi.list(projectId, filters, signal),
     // Keep rows on screen while filters change, but never show another project's tasks.
     placeholderData: (previous, previousQuery) =>
       previousQuery?.queryKey[2] === projectId ? previous : undefined,
@@ -26,5 +23,5 @@ export const useTask = (taskId: string) =>
     queryKey: taskKeys.detail(taskId),
     // Only the edit form reads it, and it must start from fresh values.
     gcTime: 0,
-    queryFn: ({ signal }) => apiRequest<Task>(`/tasks/${encodeURIComponent(taskId)}`, { signal }),
+    queryFn: ({ signal }) => tasksApi.get(taskId, signal),
   });

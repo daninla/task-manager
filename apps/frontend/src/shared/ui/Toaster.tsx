@@ -1,4 +1,4 @@
-import { iconButtonClass } from './button-styles';
+import { IconButton } from './Button';
 import { AlertIcon, CheckCircleIcon, CloseIcon } from './icons';
 import { useToastStore } from './toast-store';
 
@@ -21,14 +21,9 @@ export function Toaster() {
             <AlertIcon className="shrink-0 text-danger" />
           )}
           <p>{message}</p>
-          <button
-            type="button"
-            className={iconButtonClass}
-            aria-label="Dismiss notification"
-            onClick={() => dismiss(id)}
-          >
+          <IconButton label="Dismiss notification" onClick={() => dismiss(id)}>
             <CloseIcon />
-          </button>
+          </IconButton>
         </div>
       ))}
     </div>

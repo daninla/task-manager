@@ -15,8 +15,10 @@ export function useTaskFilters() {
       { replace: true },
     );
 
+  const filters = parseTaskFilters(searchParams);
   return {
-    filters: parseTaskFilters(searchParams),
+    filters,
+    isFiltered: Boolean(filters.status || filters.priority),
     setFilter,
     clearFilters: () => setSearchParams({}, { replace: true }),
   };

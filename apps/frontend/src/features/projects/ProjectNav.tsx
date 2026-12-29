@@ -1,8 +1,9 @@
 import { NavLink } from 'react-router';
-import { useProjects } from '../../entities/project/queries';
-import { buttonClass } from '../../shared/ui/button-styles';
-import { FolderIcon, PlusIcon } from '../../shared/ui/icons';
-import { LoadingRows } from '../../shared/ui/states';
+import { useProjects } from '@/entities/project/queries';
+import { paths } from '@/shared/config/paths';
+import { ButtonLink } from '@/shared/ui/Button';
+import { FolderIcon, PlusIcon } from '@/shared/ui/icons';
+import { LoadingRows } from '@/shared/ui/feedback';
 
 export function ProjectNav() {
   const { data: projects, isPending, refetch } = useProjects();
@@ -16,7 +17,7 @@ export function ProjectNav() {
             {projects.map((project) => (
               <li key={project.id}>
                 <NavLink
-                  to={`/projects/${project.id}`}
+                  to={paths.project(project.id)}
                   className="flex items-center gap-2 rounded-md px-2 py-1.5 text-muted transition-colors hover:bg-raised hover:text-fg aria-[current=page]:bg-raised aria-[current=page]:font-medium aria-[current=page]:text-fg pointer-coarse:min-h-11"
                 >
                   <FolderIcon className="shrink-0" />
@@ -43,10 +44,10 @@ export function ProjectNav() {
           </div>
         )}
       </div>
-      <NavLink to="/projects/new" className={buttonClass.secondary}>
+      <ButtonLink to={paths.newProject}>
         <PlusIcon />
         New project
-      </NavLink>
+      </ButtonLink>
     </nav>
   );
 }

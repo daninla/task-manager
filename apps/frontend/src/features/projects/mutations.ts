@@ -1,42 +1,51 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { CreateProjectInput, Project, UpdateProjectInput } from '@task-manager/shared';
-import { projectKeys } from '../../entities/project/queries';
-import { taskKeys } from '../../entities/task/queries';
-import { apiRequest } from '../../shared/api/client';
+import { projectsApi } from '@/entities/project/api';
+import { projectKeys } from '@/entities/project/queries';
+import { taskKeys } from '@/entities/task/queries';
 
-/** Creates a project, or updates the one with `projectId`. */
-export function useSaveProject(projectId?: string) {
+/**
+ * Writes the result of a mutation straight to the project list and then refetches it.
+ * Navigation depends on the list, so it must be right even if the refetch fails.
+ */
+function useUpdateProjectList() {
   const queryClient = useQueryClient();
+  return async (update: (projects: Project[]) => Project[]) => {
+    await queryClient.cancelQueries({ queryKey: projectKeys.all });
+    queryClient.setQueryData<Project[]>(
+      projectKeys.all,
+      (projects) => projects && update(projects),
+    );
+    void queryClient.invalidateQueries({ queryKey: projectKeys.all });
+  };
+}
+
+export function useCreateProject() {
+  const updateList = useUpdateProjectList();
   return useMutation({
-    mutationFn: (body: CreateProjectInput | UpdateProjectInput) =>
-      projectId
-        ? apiRequest<Project>(`/projects/${projectId}`, { method: 'PATCH', body })
-        : apiRequest<Project>('/projects', { method: 'POST', body }),
-    // Written to the list directly: the project page must find it even if the refetch fails.
-    onSuccess: async (saved) => {
-      await queryClient.cancelQueries({ queryKey: projectKeys.all });
-      queryClient.setQueryData<Project[]>(projectKeys.all, (projects) =>
-        projectId
-          ? projects?.map((project) => (project.id === saved.id ? saved : project))
-          : projects && [...projects, saved],
-      );
-      void queryClient.invalidateQueries({ queryKey: projectKeys.all });
-    },
+    mutationFn: (input: CreateProjectInput) => projectsApi.create(input),
+    onSuccess: (created) => updateList((projects) => [...projects, created]),
+  });
+}
+
+export function useUpdateProject(projectId: string) {
+  const updateList = useUpdateProjectList();
+  return useMutation({
+    mutationFn: (input: UpdateProjectInput) => projectsApi.update(projectId, input),
+    onSuccess: (updated) =>
+      updateList((projects) =>
+        projects.map((project) => (project.id === projectId ? updated : project)),
+      ),
   });
 }
 
 export function useDeleteProject(projectId: string) {
   const queryClient = useQueryClient();
+  const updateList = useUpdateProjectList();
   return useMutation({
-    mutationFn: () => apiRequest<undefined>(`/projects/${projectId}`, { method: 'DELETE' }),
+    mutationFn: () => projectsApi.delete(projectId),
     onSuccess: async () => {
-      await queryClient.cancelQueries({ queryKey: projectKeys.all });
-      queryClient.setQueryData<Project[]>(projectKeys.all, (projects) =>
-        projects?.filter((project) => project.id !== projectId),
-      );
-    },
-    onSettled: () => {
-      void queryClient.invalidateQueries({ queryKey: projectKeys.all });
+      await updateList((projects) => projects.filter((project) => project.id !== projectId));
       queryClient.removeQueries({ queryKey: taskKeys.lists(projectId), type: 'inactive' });
     },
   });

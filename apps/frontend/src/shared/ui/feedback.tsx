@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { buttonClass } from './button-styles';
+import { Button } from './Button';
 
 interface MessageProps {
   title: string;
@@ -30,14 +30,7 @@ export function ErrorMessage({
 }) {
   return (
     <div role="alert">
-      <Message
-        title={title}
-        action={
-          <button type="button" className={buttonClass.secondary} onClick={onRetry}>
-            Try again
-          </button>
-        }
-      >
+      <Message title={title} action={<Button onClick={onRetry}>Try again</Button>}>
         {error.message}
       </Message>
     </div>

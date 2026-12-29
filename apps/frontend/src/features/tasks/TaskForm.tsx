@@ -9,27 +9,28 @@ import {
   type TaskFormValues,
 } from '@task-manager/shared';
 import { useForm } from 'react-hook-form';
-import { PRIORITY_LABELS, STATUS_LABELS } from '../../entities/task/labels';
-import { applyServerError } from '../../shared/lib/form-errors';
-import { pickDirty } from '../../shared/lib/pick-dirty';
-import { SelectField, TextAreaField, TextField } from '../../shared/ui/fields';
-import { FormLayout } from '../../shared/ui/FormLayout';
-import { useSaveTask } from './mutations';
+import { PRIORITY_LABELS, STATUS_LABELS } from '@/entities/task/labels';
+import { applyServerError } from '@/shared/lib/form-errors';
+import { pickDirty } from '@/shared/lib/pick-dirty';
+import { SelectField, TextAreaField, TextField } from '@/shared/ui/fields';
+import { FormLayout } from '@/shared/ui/FormLayout';
 
 interface TaskFormProps {
-  projectId: string;
+  /** Initial values; omit to create a new task. */
   task?: Task;
+  submitLabel: string;
   cancelTo: string;
-  onSaved: (task: Task) => void;
+  /** `changes` holds only the fields the user edited. Rejections are shown in the form. */
+  onSubmit: (values: CreateTaskInput, changes: Partial<CreateTaskInput>) => Promise<void>;
 }
 
-export function TaskForm({ projectId, task, cancelTo, onSaved }: TaskFormProps) {
-  const saveTask = useSaveTask(projectId, task?.id);
-  const { register, handleSubmit, setError, formState } = useForm<
-    TaskFormValues,
-    unknown,
-    CreateTaskInput
-  >({
+export function TaskForm({ task, submitLabel, cancelTo, onSubmit }: TaskFormProps) {
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting, dirtyFields },
+  } = useForm<TaskFormValues, unknown, CreateTaskInput>({
     resolver: zodResolver(createTaskSchema),
     defaultValues: {
       title: task?.title ?? '',
@@ -39,15 +40,10 @@ export function TaskForm({ projectId, task, cancelTo, onSaved }: TaskFormProps) 
       dueDate: task?.dueDate ?? '',
     },
   });
-  const { errors, isSubmitting, dirtyFields, isDirty } = formState;
 
-  const onSubmit = handleSubmit(async (input) => {
+  const submit = handleSubmit(async (values) => {
     try {
-      if (task && !isDirty) {
-        onSaved(task);
-        return;
-      }
-      onSaved(await saveTask.mutateAsync(task ? pickDirty(input, dirtyFields) : input));
+      await onSubmit(values, pickDirty(values, dirtyFields));
     } catch (error) {
       applyServerError(error, ['title', 'description', 'status', 'priority', 'dueDate'], setError);
     }
@@ -55,8 +51,8 @@ export function TaskForm({ projectId, task, cancelTo, onSaved }: TaskFormProps) 
 
   return (
     <FormLayout
-      onSubmit={(event) => void onSubmit(event)}
-      submitLabel={task ? 'Save changes' : 'Create task'}
+      onSubmit={(event) => void submit(event)}
+      submitLabel={submitLabel}
       isSubmitting={isSubmitting}
       cancelTo={cancelTo}
       error={errors.root?.message}

@@ -1,11 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import type { Project } from '@task-manager/shared';
-import { apiRequest } from '../../shared/api/client';
+import { projectsApi } from './api';
 
 export const projectKeys = { all: ['projects'] as const };
 
 export const useProjects = () =>
   useQuery({
     queryKey: projectKeys.all,
-    queryFn: ({ signal }) => apiRequest<Project[]>('/projects', { signal }),
+    queryFn: ({ signal }) => projectsApi.list(signal),
   });

@@ -1,5 +1,5 @@
 import type { FieldValues, Path, UseFormSetError } from 'react-hook-form';
-import { ApiError } from '../api/client';
+import { ApiError } from '@/shared/api/client';
 
 /** Shows server-side validation next to its field and everything else above the form. */
 export function applyServerError<TValues extends FieldValues>(

@@ -1,5 +1,5 @@
 import { type ReactNode, useLayoutEffect, useId, useRef } from 'react';
-import { buttonClass } from './button-styles';
+import { Button } from './Button';
 
 interface ConfirmDialogProps {
   title: string;
@@ -65,23 +65,12 @@ export function ConfirmDialog({
         </p>
       )}
       <div className="mt-5 flex justify-end gap-2">
-        <button
-          type="button"
-          autoFocus
-          className={buttonClass.secondary}
-          onClick={onClose}
-          disabled={isPending}
-        >
+        <Button autoFocus onClick={onClose} disabled={isPending}>
           Cancel
-        </button>
-        <button
-          type="button"
-          className={buttonClass.danger}
-          onClick={onConfirm}
-          disabled={isPending}
-        >
+        </Button>
+        <Button variant="danger" onClick={onConfirm} disabled={isPending}>
           {isPending ? 'Deleting…' : confirmLabel}
-        </button>
+        </Button>
       </div>
     </dialog>
   );

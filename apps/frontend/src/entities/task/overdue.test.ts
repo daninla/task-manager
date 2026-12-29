@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { formatIsoDate, todayIsoDate } from '../../shared/lib/dates';
+import { formatIsoDate, todayIsoDate } from '@/shared/lib/dates';
 import { isOverdue } from './overdue';
 
 describe('isOverdue', () => {

@@ -1,15 +1,16 @@
 import { TASK_PRIORITIES, TASK_STATUSES, type TaskFilters } from '@task-manager/shared';
-import { PRIORITY_LABELS, STATUS_LABELS } from '../../entities/task/labels';
-import { buttonClass } from '../../shared/ui/button-styles';
-import { Select } from '../../shared/ui/fields';
+import { PRIORITY_LABELS, STATUS_LABELS } from '@/entities/task/labels';
+import { Button } from '@/shared/ui/Button';
+import { Select } from '@/shared/ui/fields';
 
 interface TaskFilterBarProps {
   filters: TaskFilters;
+  isFiltered: boolean;
   onChange: (name: keyof TaskFilters, value: string) => void;
   onClear: () => void;
 }
 
-export function TaskFilterBar({ filters, onChange, onClear }: TaskFilterBarProps) {
+export function TaskFilterBar({ filters, isFiltered, onChange, onClear }: TaskFilterBarProps) {
   return (
     <div role="group" aria-label="Filter tasks" className="flex flex-wrap items-center gap-2">
       <Select
@@ -38,11 +39,7 @@ export function TaskFilterBar({ filters, onChange, onClear }: TaskFilterBarProps
           </option>
         ))}
       </Select>
-      {(filters.status || filters.priority) && (
-        <button type="button" className={buttonClass.secondary} onClick={onClear}>
-          Clear filters
-        </button>
-      )}
+      {isFiltered && <Button onClick={onClear}>Clear filters</Button>}
     </div>
   );
 }

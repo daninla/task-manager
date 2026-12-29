@@ -1,0 +1,46 @@
+import type { Task } from '@task-manager/shared';
+import { Link, useLocation } from 'react-router';
+import { DueDate } from '@/entities/task/DueDate';
+import { PriorityLabel } from '@/entities/task/PriorityLabel';
+import { paths } from '@/shared/config/paths';
+import { IconButton, IconButtonLink } from '@/shared/ui/Button';
+import { PencilIcon, TrashIcon } from '@/shared/ui/icons';
+import { StatusSelect } from './StatusSelect';
+
+export function TaskRow({ task, onDelete }: { task: Task; onDelete: () => void }) {
+  // Carries the active filters to the edit page and back.
+  const { search } = useLocation();
+  const editPath = paths.editTask(task.projectId, task.id, search);
+
+  return (
+    <li className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-2 py-1.5 transition-colors hover:bg-raised/50 md:grid-cols-[auto_1fr_5.5rem_11.5rem_auto]">
+      <Link
+        to={editPath}
+        className={`min-w-0 rounded px-2 font-medium [overflow-wrap:anywhere] hover:underline md:order-2 md:px-0 ${
+          task.status === 'DONE' ? 'text-muted' : ''
+        }`}
+      >
+        {task.title}
+      </Link>
+      <div className="flex md:order-5">
+        <IconButtonLink to={editPath} label={`Edit ${task.title}`}>
+          <PencilIcon />
+        </IconButtonLink>
+        <IconButton label={`Delete ${task.title}`} onClick={onDelete}>
+          <TrashIcon />
+        </IconButton>
+      </div>
+      <div className="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] md:contents">
+        <span className="flex md:order-1">
+          <StatusSelect task={task} />
+        </span>
+        <span className="flex md:order-3">
+          <PriorityLabel priority={task.priority} />
+        </span>
+        <span className="flex md:order-4">
+          <DueDate task={task} />
+        </span>
+      </div>
+    </li>
+  );
+}

@@ -7,3 +7,5 @@ export function pickDirty<T extends object>(
     Object.entries(values).filter(([name]) => dirtyFields[name as keyof T]),
   ) as Partial<T>;
 }
+
+export const isEmpty = (value: object): boolean => Object.keys(value).length === 0;

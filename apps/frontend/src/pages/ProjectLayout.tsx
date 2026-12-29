@@ -1,18 +1,23 @@
-import type { Project } from '@task-manager/shared';
-import type { ReactNode } from 'react';
-import { useParams } from 'react-router';
-import { useProjects } from '../entities/project/queries';
-import { ErrorMessage, LoadingRows } from '../shared/ui/states';
-import { NotFoundPage } from './NotFoundPage';
+import { Outlet, useParams } from 'react-router';
+import { useProjects } from '@/entities/project/queries';
+import { ErrorMessage, LoadingRows } from '@/shared/ui/feedback';
+import { NotFound } from '@/shared/ui/NotFound';
 
-/** Resolves the `:projectId` route param; handles loading, failure and unknown projects. */
-export function ProjectBoundary({ children }: { children: (project: Project) => ReactNode }) {
+/**
+ * Loads the project from the URL once for all nested pages, which read it with
+ * `useCurrentProject()` and never deal with loading, failure or unknown IDs themselves.
+ */
+export function ProjectLayout() {
   const { projectId } = useParams();
   const { data: projects, error, refetch } = useProjects();
 
   if (projects) {
     const project = projects.find(({ id }) => id === projectId);
-    return project ? children(project) : <NotFoundPage resource="Project" />;
+    return project ? (
+      <Outlet key={project.id} context={project} />
+    ) : (
+      <NotFound resource="Project" />
+    );
   }
   return error ? (
     <ErrorMessage title="Could not load the project" error={error} onRetry={() => void refetch()} />

@@ -1,8 +1,9 @@
-import { Link, Navigate } from 'react-router';
-import { useProjects } from '../entities/project/queries';
-import { buttonClass } from '../shared/ui/button-styles';
-import { PlusIcon } from '../shared/ui/icons';
-import { ErrorMessage, LoadingRows, Message } from '../shared/ui/states';
+import { Navigate } from 'react-router';
+import { useProjects } from '@/entities/project/queries';
+import { paths } from '@/shared/config/paths';
+import { ButtonLink } from '@/shared/ui/Button';
+import { ErrorMessage, LoadingRows, Message } from '@/shared/ui/feedback';
+import { PlusIcon } from '@/shared/ui/icons';
 
 export function HomePage() {
   const { data: projects, error, refetch } = useProjects();
@@ -16,7 +17,7 @@ export function HomePage() {
   }
   const [firstProject] = projects;
   if (firstProject) {
-    return <Navigate to={`/projects/${firstProject.id}`} replace />;
+    return <Navigate to={paths.project(firstProject.id)} replace />;
   }
   return (
     <>
@@ -25,10 +26,10 @@ export function HomePage() {
         title="Create your first project"
         headingLevel={1}
         action={
-          <Link to="/projects/new" className={buttonClass.primary}>
+          <ButtonLink to={paths.newProject} variant="primary">
             <PlusIcon />
             Create project
-          </Link>
+          </ButtonLink>
         }
       >
         Projects group related tasks. Add one to start planning your work.

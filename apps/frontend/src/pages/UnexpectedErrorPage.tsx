@@ -1,5 +1,5 @@
-import { buttonClass } from '../shared/ui/button-styles';
-import { Message } from '../shared/ui/states';
+import { ButtonLink } from '@/shared/ui/Button';
+import { Message } from '@/shared/ui/feedback';
 
 export function UnexpectedErrorPage() {
   return (
@@ -8,9 +8,9 @@ export function UnexpectedErrorPage() {
         title="Something went wrong"
         headingLevel={1}
         action={
-          <a href="/" className={buttonClass.secondary}>
+          <ButtonLink to="/" reloadDocument>
             Reload the app
-          </a>
+          </ButtonLink>
         }
       >
         The page crashed unexpectedly. Your saved data is not affected.

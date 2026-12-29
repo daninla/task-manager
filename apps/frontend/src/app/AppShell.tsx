@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
-import { ProjectNav } from '../features/projects/ProjectNav';
-import { iconButtonClass } from '../shared/ui/button-styles';
-import { CloseIcon, LogoIcon, MenuIcon } from '../shared/ui/icons';
-import { Toaster } from '../shared/ui/Toaster';
+import { ProjectNav } from '@/features/projects/ProjectNav';
+import { paths } from '@/shared/config/paths';
+import { IconButton } from '@/shared/ui/Button';
+import { CloseIcon, LogoIcon, MenuIcon } from '@/shared/ui/icons';
+import { Toaster } from '@/shared/ui/Toaster';
 
 export function AppShell() {
   const { pathname } = useLocation();
@@ -40,15 +41,13 @@ export function AppShell() {
 
       <header className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surface px-4 py-2 lg:hidden">
         <Brand />
-        <button
-          type="button"
-          className={iconButtonClass}
-          aria-label="Open project navigation"
+        <IconButton
+          label="Open project navigation"
           aria-haspopup="dialog"
           onClick={() => drawerRef.current?.showModal()}
         >
           <MenuIcon />
-        </button>
+        </IconButton>
       </header>
 
       <dialog
@@ -64,14 +63,9 @@ export function AppShell() {
       >
         <div className="flex items-center justify-between px-4 py-2">
           <Brand />
-          <button
-            type="button"
-            className={iconButtonClass}
-            aria-label="Close project navigation"
-            onClick={closeDrawer}
-          >
+          <IconButton label="Close project navigation" onClick={closeDrawer}>
             <CloseIcon />
-          </button>
+          </IconButton>
         </div>
         <ProjectNav />
       </dialog>
@@ -91,7 +85,7 @@ export function AppShell() {
 
 function Brand() {
   return (
-    <Link to="/" className="inline-flex items-center gap-2 rounded-md font-semibold">
+    <Link to={paths.home} className="inline-flex items-center gap-2 rounded-md font-semibold">
       <LogoIcon className="text-focus" />
       Task Manager
     </Link>

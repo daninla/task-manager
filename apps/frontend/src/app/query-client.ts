@@ -1,6 +1,6 @@
 import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
-import { projectKeys } from '../entities/project/queries';
-import { ApiError } from '../shared/api/client';
+import { projectKeys } from '@/entities/project/queries';
+import { ApiError } from '@/shared/api/client';
 
 export function createQueryClient(): QueryClient {
   // A 404 can mean that the project was deleted elsewhere, so the navigation may be stale.

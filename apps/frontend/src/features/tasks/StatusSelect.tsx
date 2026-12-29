@@ -1,8 +1,9 @@
 import { type Task, TASK_STATUSES, type TaskStatus } from '@task-manager/shared';
-import { useLayoutEffect, useRef } from 'react';
-import { StatusIcon } from '../../entities/task/display';
-import { STATUS_LABELS } from '../../entities/task/labels';
-import { ChevronIcon } from '../../shared/ui/icons';
+import { useRef } from 'react';
+import { StatusIcon } from '@/entities/task/StatusIcon';
+import { STATUS_LABELS } from '@/entities/task/labels';
+import { useKeepFocusInList } from '@/shared/lib/focus';
+import { ChevronIcon } from '@/shared/ui/icons';
 import { useUpdateTaskStatus } from './mutations';
 
 export function StatusSelect({ task }: { task: Task }) {
@@ -11,17 +12,8 @@ export function StatusSelect({ task }: { task: Task }) {
 
   const selectRef = useRef<HTMLSelectElement>(null);
 
-  // The row can leave a filtered list after the change. Layout cleanup runs while it is still
-  // in the document, so keyboard focus can move to a neighbouring row instead of being lost.
-  useLayoutEffect(() => {
-    const select = selectRef.current;
-    return () => {
-      if (!select || document.activeElement !== select) return;
-      const row = select.closest('li');
-      const neighbour = row?.nextElementSibling ?? row?.previousElementSibling;
-      (neighbour?.querySelector('select') ?? document.getElementById('main'))?.focus();
-    };
-  }, []);
+  // Changing the status can filter the row out of the list.
+  useKeepFocusInList(selectRef);
 
   return (
     <span className="relative inline-flex items-center">

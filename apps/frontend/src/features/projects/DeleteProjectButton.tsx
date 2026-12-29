@@ -1,8 +1,8 @@
 import type { Project } from '@task-manager/shared';
 import { useState } from 'react';
-import { buttonClass } from '../../shared/ui/button-styles';
-import { ConfirmDialog } from '../../shared/ui/ConfirmDialog';
-import { TrashIcon } from '../../shared/ui/icons';
+import { Button } from '@/shared/ui/Button';
+import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
+import { TrashIcon } from '@/shared/ui/icons';
 import { useDeleteProject } from './mutations';
 
 interface DeleteProjectButtonProps {
@@ -25,10 +25,10 @@ export function DeleteProjectButton({ project, onDeleted }: DeleteProjectButtonP
 
   return (
     <>
-      <button type="button" className={buttonClass.secondary} onClick={() => setIsOpen(true)}>
+      <Button onClick={() => setIsOpen(true)}>
         <TrashIcon />
         Delete
-      </button>
+      </Button>
       {isOpen && (
         <ConfirmDialog
           title="Delete project?"

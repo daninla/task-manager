@@ -1,8 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { CreateTaskInput, Task, TaskStatus, UpdateTaskInput } from '@task-manager/shared';
-import { taskKeys } from '../../entities/task/queries';
-import { apiRequest } from '../../shared/api/client';
-import { showToast } from '../../shared/ui/toast-store';
+import { tasksApi } from '@/entities/task/api';
+import { taskKeys } from '@/entities/task/queries';
+import { showToast } from '@/shared/ui/toast-store';
+
+type TaskRef = Pick<Task, 'id' | 'projectId'>;
 
 /**
  * Refreshes every filtered list of the project. Used on failure as well: a 404 means that
@@ -13,31 +15,33 @@ function useRefreshTaskLists(projectId: string) {
   return () => queryClient.invalidateQueries({ queryKey: taskKeys.lists(projectId) });
 }
 
-/** Creates a task in the project, or updates the one with `taskId`. */
-export function useSaveTask(projectId: string, taskId?: string) {
+export function useCreateTask(projectId: string) {
   return useMutation({
-    mutationFn: (body: CreateTaskInput | UpdateTaskInput) =>
-      taskId
-        ? apiRequest<Task>(`/tasks/${taskId}`, { method: 'PATCH', body })
-        : apiRequest<Task>(`/projects/${projectId}/tasks`, { method: 'POST', body }),
+    mutationFn: (input: CreateTaskInput) => tasksApi.create(projectId, input),
     onSettled: useRefreshTaskLists(projectId),
   });
 }
 
-export function useUpdateTaskStatus({ id, projectId }: Pick<Task, 'id' | 'projectId'>) {
+export function useUpdateTask({ id, projectId }: TaskRef) {
+  return useMutation({
+    mutationFn: (input: UpdateTaskInput) => tasksApi.update(id, input),
+    onSettled: useRefreshTaskLists(projectId),
+  });
+}
+
+export function useUpdateTaskStatus({ id, projectId }: TaskRef) {
   return useMutation({
     // Quick successive changes run in order, so the last choice wins.
     scope: { id: `task-status-${id}` },
-    mutationFn: (status: TaskStatus) =>
-      apiRequest<Task>(`/tasks/${id}/status`, { method: 'PATCH', body: { status } }),
+    mutationFn: (status: TaskStatus) => tasksApi.updateStatus(id, status),
     onError: (error) => showToast('error', `Status not changed. ${error.message}`),
     onSettled: useRefreshTaskLists(projectId),
   });
 }
 
-export function useDeleteTask({ id, projectId }: Pick<Task, 'id' | 'projectId'>) {
+export function useDeleteTask({ id, projectId }: TaskRef) {
   return useMutation({
-    mutationFn: () => apiRequest<undefined>(`/tasks/${id}`, { method: 'DELETE' }),
+    mutationFn: () => tasksApi.delete(id),
     onSettled: useRefreshTaskLists(projectId),
   });
 }

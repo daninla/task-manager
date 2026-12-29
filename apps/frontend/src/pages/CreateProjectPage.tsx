@@ -1,18 +1,24 @@
 import { useNavigate } from 'react-router';
-import { ProjectForm } from '../features/projects/ProjectForm';
-import { showToast } from '../shared/ui/toast-store';
-import { PageHeader } from './PageHeader';
+import { useCreateProject } from '@/features/projects/mutations';
+import { ProjectForm } from '@/features/projects/ProjectForm';
+import { paths } from '@/shared/config/paths';
+import { PageHeader } from '@/shared/ui/PageHeader';
+import { showToast } from '@/shared/ui/toast-store';
 
 export function CreateProjectPage() {
   const navigate = useNavigate();
+  const createProject = useCreateProject();
+
   return (
     <>
       <PageHeader title="New project" />
       <ProjectForm
-        cancelTo="/"
-        onSaved={(project) => {
+        submitLabel="Create project"
+        cancelTo={paths.home}
+        onSubmit={async (values) => {
+          const project = await createProject.mutateAsync(values);
           showToast('success', 'Project created');
-          void navigate(`/projects/${project.id}`);
+          await navigate(paths.project(project.id));
         }}
       />
     </>

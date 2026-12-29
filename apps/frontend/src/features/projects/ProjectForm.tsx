@@ -7,37 +7,34 @@ import {
   type ProjectFormValues,
 } from '@task-manager/shared';
 import { useForm } from 'react-hook-form';
-import { applyServerError } from '../../shared/lib/form-errors';
-import { pickDirty } from '../../shared/lib/pick-dirty';
-import { TextAreaField, TextField } from '../../shared/ui/fields';
-import { FormLayout } from '../../shared/ui/FormLayout';
-import { useSaveProject } from './mutations';
+import { applyServerError } from '@/shared/lib/form-errors';
+import { pickDirty } from '@/shared/lib/pick-dirty';
+import { TextAreaField, TextField } from '@/shared/ui/fields';
+import { FormLayout } from '@/shared/ui/FormLayout';
 
 interface ProjectFormProps {
+  /** Initial values; omit to create a new project. */
   project?: Project;
+  submitLabel: string;
   cancelTo: string;
-  onSaved: (project: Project) => void;
+  /** `changes` holds only the fields the user edited. Rejections are shown in the form. */
+  onSubmit: (values: CreateProjectInput, changes: Partial<CreateProjectInput>) => Promise<void>;
 }
 
-export function ProjectForm({ project, cancelTo, onSaved }: ProjectFormProps) {
-  const saveProject = useSaveProject(project?.id);
-  const { register, handleSubmit, setError, formState } = useForm<
-    ProjectFormValues,
-    unknown,
-    CreateProjectInput
-  >({
+export function ProjectForm({ project, submitLabel, cancelTo, onSubmit }: ProjectFormProps) {
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting, dirtyFields },
+  } = useForm<ProjectFormValues, unknown, CreateProjectInput>({
     resolver: zodResolver(createProjectSchema),
     defaultValues: { name: project?.name ?? '', description: project?.description ?? '' },
   });
-  const { errors, isSubmitting, dirtyFields, isDirty } = formState;
 
-  const onSubmit = handleSubmit(async (input) => {
+  const submit = handleSubmit(async (values) => {
     try {
-      if (project && !isDirty) {
-        onSaved(project);
-        return;
-      }
-      onSaved(await saveProject.mutateAsync(project ? pickDirty(input, dirtyFields) : input));
+      await onSubmit(values, pickDirty(values, dirtyFields));
     } catch (error) {
       applyServerError(error, ['name', 'description'], setError);
     }
@@ -45,8 +42,8 @@ export function ProjectForm({ project, cancelTo, onSaved }: ProjectFormProps) {
 
   return (
     <FormLayout
-      onSubmit={(event) => void onSubmit(event)}
-      submitLabel={project ? 'Save changes' : 'Create project'}
+      onSubmit={(event) => void submit(event)}
+      submitLabel={submitLabel}
       isSubmitting={isSubmitting}
       cancelTo={cancelTo}
       error={errors.root?.message}

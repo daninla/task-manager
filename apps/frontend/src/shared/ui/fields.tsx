@@ -1,6 +1,8 @@
 import { type ComponentProps, type ReactNode, useId } from 'react';
-import { controlClass } from './button-styles';
 import { ChevronIcon } from './icons';
+
+const controlClass =
+  'rounded-md border border-line-strong bg-surface px-3 text-fg placeholder:text-muted hover:border-muted aria-invalid:border-danger pointer-coarse:text-base';
 
 interface FieldProps {
   label: string;
