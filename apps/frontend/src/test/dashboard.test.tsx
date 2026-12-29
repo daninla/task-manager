@@ -99,27 +99,30 @@ describe('task list', () => {
   });
 
   it('changes the status inline', async () => {
-    const fetchMock = mockProjectApi([task({ id: 't1', title: 'A' })]);
+    const httpMock = mockProjectApi([task({ id: 't1', title: 'A' })]);
     const { user } = renderApp('/projects/p1');
     const select = await screen.findByLabelText('Status of A');
     await user.selectOptions(select, 'Done');
     await waitFor(() => expect(select).toHaveAttribute('aria-busy', 'false'));
     expect(select).toHaveValue('DONE');
-    expect(fetchMock).toHaveBeenCalledWith(
-      '/api/tasks/t1/status',
-      expect.objectContaining({ method: 'PATCH', body: '{"status":"DONE"}' }),
+    expect(httpMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        url: '/tasks/t1/status',
+        method: 'patch',
+        data: '{"status":"DONE"}',
+      }),
     );
   });
 
   it('applies the last of several quick status changes', async () => {
-    const fetchMock = mockProjectApi([task({ id: 't1', title: 'A' })]);
+    const httpMock = mockProjectApi([task({ id: 't1', title: 'A' })]);
     const { user } = renderApp('/projects/p1');
     const select = await screen.findByLabelText('Status of A');
     await user.selectOptions(select, 'In progress');
     await user.selectOptions(select, 'Done');
     await waitFor(() => expect(select).toHaveAttribute('aria-busy', 'false'));
     expect(select).toHaveValue('DONE');
-    expect(fetchMock.mock.calls.filter(([, init]) => init?.method === 'PATCH')).toHaveLength(2);
+    expect(httpMock.mock.calls.filter(([{ method }]) => method === 'patch')).toHaveLength(2);
   });
 
   it('restores the status and explains a failed change', async () => {

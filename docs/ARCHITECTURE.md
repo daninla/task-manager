@@ -83,7 +83,7 @@ Keep dependencies flowing toward shared primitives and domain entities. Avoid un
 
 ## API client
 
-- Use native `fetch`.
+- Use Axios through one shared instance.
 - Centralize base URL, JSON serialization, and error parsing.
 - Return typed results based on shared contracts.
 - Handle non-2xx responses explicitly.

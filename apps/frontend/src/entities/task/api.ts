@@ -20,5 +20,5 @@ export const tasksApi = {
     apiRequest<Task>(`/tasks/${id}`, { method: 'PATCH', body }),
   updateStatus: (id: string, status: TaskStatus) =>
     apiRequest<Task>(`/tasks/${id}/status`, { method: 'PATCH', body: { status } }),
-  delete: (id: string) => apiRequest<undefined>(`/tasks/${id}`, { method: 'DELETE' }),
+  delete: (id: string) => apiRequest(`/tasks/${id}`, { method: 'DELETE' }),
 };

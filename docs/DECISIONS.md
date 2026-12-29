@@ -10,7 +10,7 @@ These choices were discussed and confirmed. Do not reopen them unless a real com
 | Frontend | React + TypeScript + Vite |
 | Styling | Tailwind CSS with custom lightweight UI primitives |
 | Server state | TanStack Query |
-| HTTP client | Native `fetch`; no Axios |
+| HTTP client | Axios, wrapped in one typed API client |
 | Validation | Zod; share schemas/types in `packages/shared` |
 | Forms | React Hook Form + Zod resolver |
 | Routing | React Router |
@@ -42,7 +42,7 @@ These choices were discussed and confirmed. Do not reopen them unless a real com
 
 ## Dependency discipline
 - Prefer native capabilities and small, well-maintained dependencies.
-- Do not add Axios, a global component library, Redux, a date library, or an icon library without a concrete need.
+- Do not add a global component library, Redux, a date library, or an icon library without a concrete need.
 - Use inline SVG or a minimal icon solution only if it materially improves UI consistency.
 - Use a small custom Zod validation pipe in NestJS if that is simpler and more maintainable than an additional integration package.
 - Do not store derived values such as `isOverdue` in the database.

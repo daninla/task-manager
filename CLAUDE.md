@@ -19,7 +19,7 @@ Build the Task Management Dashboard described in `docs/SPEC.md`. Read `docs/DECI
 - Validate all external input at the API boundary with shared Zod schemas.
 - Keep business logic in services; controllers handle HTTP concerns; repositories encapsulate Prisma access.
 - Keep frontend server state in TanStack Query. Zustand is only for genuinely shared client/UI state; local component state stays local.
-- Use native `fetch`; do not add Axios.
+- Use Axios through the single client in `shared/api/client.ts`; do not call `fetch` or Axios elsewhere.
 - Prefer small dependencies and native platform features.
 - No authentication, Swagger, task search, Kanban, or unrelated features.
 - Keep all UI text in the `shared/i18n` dictionaries (English and Ukrainian) and all colors as `light-dark()` tokens in `app/styles.css`.

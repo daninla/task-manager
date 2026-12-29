@@ -38,6 +38,7 @@
 | 2026-12-29 | All checks after reducing themes to dark (default) and light | Pass | Same test counts |
 | 2026-12-29 | All checks after adding the task details page | Pass | 56 unit, 16 integration, 9 E2E tests in each of 3 browsers |
 | 2026-12-29 | `pnpm start` parts on a clean copy without `.env` | Pass | Image build, migrations, seed, restart without data loss, web app proxying to the container; run on spare ports |
+| 2026-12-29 | Lint, format, typecheck, unit and E2E tests, builds, `pnpm audit` after replacing `fetch` with Axios | Pass | 57 unit, 9 E2E tests in each of 3 browsers; integration tests not rerun (backend unchanged) |
 
 ## Blockers and known limitations
 - Safari is covered through Playwright WebKit, not the Safari app itself.

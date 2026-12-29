@@ -6,5 +6,5 @@ export const projectsApi = {
   create: (body: CreateProjectInput) => apiRequest<Project>('/projects', { method: 'POST', body }),
   update: (id: string, body: UpdateProjectInput) =>
     apiRequest<Project>(`/projects/${id}`, { method: 'PATCH', body }),
-  delete: (id: string) => apiRequest<undefined>(`/projects/${id}`, { method: 'DELETE' }),
+  delete: (id: string) => apiRequest(`/projects/${id}`, { method: 'DELETE' }),
 };

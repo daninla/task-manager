@@ -8,7 +8,7 @@ description: Use when building or reviewing React pages, features, forms, API ca
 - Organize by app, pages, features, entities, and shared primitives where useful.
 - Keep route components focused on composition; put reusable behavior in feature hooks/components.
 - Use TanStack Query for remote data and mutation lifecycle.
-- Use native fetch through one small typed API client.
+- Use Axios through one small typed API client.
 - Use React Hook Form with shared Zod schemas via the resolver.
 - Keep transient local UI state local. Use Zustand only for genuinely cross-route UI state.
 - Define stable query keys and invalidate only affected data after mutations.

@@ -1,6 +1,12 @@
 import type { ApiErrorBody, ApiErrorDetail } from '@task-manager/shared';
+import axios from 'axios';
 
-const BASE_URL = '/api';
+export const http = axios.create({
+  baseURL: '/api',
+  responseType: 'json',
+  // Reject a successful response that is not JSON instead of returning its text as data.
+  transitional: { silentJSONParsing: false },
+});
 
 export class ApiError extends Error {
   override name = 'ApiError';
@@ -30,35 +36,12 @@ export async function apiRequest<T>(
   path: string,
   { method = 'GET', body, signal }: RequestOptions = {},
 ): Promise<T> {
-  let response: Response;
   try {
-    response = await fetch(`${BASE_URL}${path}`, {
-      method,
-      signal,
-      ...(body !== undefined && {
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      }),
-    });
+    const response = await http.request<T>({ url: path, method, data: body, signal });
+    return response.data;
   } catch (error) {
-    if (signal?.aborted) throw error;
-    throw new ApiError('Cannot reach the server. Check your connection and try again.', 0);
+    if (!axios.isAxiosError<Partial<ApiErrorBody> | null>(error)) throw error;
+    const { status = 0, data } = error.response ?? {};
+    throw new ApiError(data?.message ?? error.message, status, data?.details);
   }
-
-  if (!response.ok) {
-    const payload: unknown = await response.json().catch(() => null);
-    throw isApiErrorBody(payload)
-      ? new ApiError(payload.message, response.status, payload.details)
-      : new ApiError('The server is unavailable. Please try again.', response.status);
-  }
-  return (response.status === 204 ? undefined : await response.json()) as T;
-}
-
-function isApiErrorBody(value: unknown): value is ApiErrorBody {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'message' in value &&
-    typeof value.message === 'string'
-  );
 }
