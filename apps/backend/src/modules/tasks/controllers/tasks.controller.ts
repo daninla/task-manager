@@ -11,11 +11,11 @@ import { TasksService } from '../services/tasks.service.js';
 
 @Controller('tasks/:taskId')
 export class TasksController {
-  constructor(private readonly tasks: TasksService) {}
+  constructor(private readonly tasksService: TasksService) {}
 
   @Get()
   get(@Param('taskId', uuidParam('taskId')) id: string): Promise<Task> {
-    return this.tasks.get(id);
+    return this.tasksService.get(id);
   }
 
   @Patch()
@@ -23,7 +23,7 @@ export class TasksController {
     @Param('taskId', uuidParam('taskId')) id: string,
     @Body(new ZodValidationPipe(updateTaskSchema)) input: UpdateTaskInput,
   ): Promise<Task> {
-    return this.tasks.update(id, input);
+    return this.tasksService.update(id, input);
   }
 
   @Patch('status')
@@ -31,12 +31,12 @@ export class TasksController {
     @Param('taskId', uuidParam('taskId')) id: string,
     @Body(new ZodValidationPipe(updateTaskStatusSchema)) input: UpdateTaskStatusInput,
   ): Promise<Task> {
-    return this.tasks.update(id, input);
+    return this.tasksService.update(id, input);
   }
 
   @Delete()
   @HttpCode(204)
   delete(@Param('taskId', uuidParam('taskId')) id: string): Promise<void> {
-    return this.tasks.delete(id);
+    return this.tasksService.delete(id);
   }
 }

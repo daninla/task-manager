@@ -6,7 +6,7 @@ const envSchema = z.object({
   API_PORT: z.coerce.number().int().min(1).max(65535).default(3000),
 });
 
-export type Env = z.infer<typeof envSchema>;
+type Env = z.infer<typeof envSchema>;
 
 /** Reads the repository-level `.env`; variables that are already set take precedence. */
 export function loadEnv(): Env {

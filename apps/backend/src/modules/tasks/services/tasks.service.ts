@@ -8,38 +8,44 @@ import { TasksRepository } from '../repositories/tasks.repository.js';
 @Injectable()
 export class TasksService {
   constructor(
-    private readonly tasks: TasksRepository,
-    private readonly projects: ProjectsService,
+    private readonly tasksRepository: TasksRepository,
+    private readonly projectsService: ProjectsService,
   ) {}
 
   async listByProject(projectId: string, filters: TaskFilters): Promise<Task[]> {
     // Distinguishes an unknown project (404) from a project without matching tasks.
-    await this.projects.get(projectId);
-    return (await this.tasks.findByProject(projectId, filters)).map(toTask);
+    await this.projectsService.get(projectId);
+    return (await this.tasksRepository.findByProject(projectId, filters)).map(toTask);
   }
 
   async create(projectId: string, input: CreateTaskInput): Promise<Task> {
-    return toTask(assertFound(await this.tasks.create(projectId, input), 'Project'));
+    const task = await this.tasksRepository.create(projectId, input);
+    if (!task) {
+      throw new NotFoundException('Project not found');
+    }
+    return toTask(task);
   }
 
   async get(id: string): Promise<Task> {
-    return toTask(assertFound(await this.tasks.findById(id), 'Task'));
+    return toTask(requireTask(await this.tasksRepository.findById(id)));
   }
 
   async update(id: string, input: UpdateTaskInput): Promise<Task> {
-    return toTask(assertFound(await this.tasks.update(id, input), 'Task'));
+    return toTask(requireTask(await this.tasksRepository.update(id, input)));
   }
 
   async delete(id: string): Promise<void> {
-    if (!(await this.tasks.delete(id))) {
-      throw new NotFoundException('Task not found');
+    if (!(await this.tasksRepository.delete(id))) {
+      throw taskNotFound();
     }
   }
 }
 
-function assertFound(task: TaskRecord | null, missing: 'Project' | 'Task'): TaskRecord {
+const taskNotFound = () => new NotFoundException('Task not found');
+
+function requireTask(task: TaskRecord | null): TaskRecord {
   if (!task) {
-    throw new NotFoundException(`${missing} not found`);
+    throw taskNotFound();
   }
   return task;
 }

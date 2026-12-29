@@ -9,7 +9,7 @@ export class ZodValidationPipe<TSchema extends z.ZodType> implements PipeTransfo
 > {
   constructor(
     private readonly schema: TSchema,
-    private readonly rootPath = '',
+    private readonly fallbackPath = '',
   ) {}
 
   transform(value: unknown): z.output<TSchema> {
@@ -18,7 +18,7 @@ export class ZodValidationPipe<TSchema extends z.ZodType> implements PipeTransfo
       return result.data;
     }
     const details: ApiErrorDetail[] = result.error.issues.map((issue) => ({
-      path: issue.path.join('.') || this.rootPath,
+      path: issue.path.join('.') || this.fallbackPath,
       message: issue.message,
     }));
     throw new BadRequestException({ message: 'Validation failed', details });

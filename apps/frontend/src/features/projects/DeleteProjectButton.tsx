@@ -14,7 +14,7 @@ export function DeleteProjectButton({ project, onDeleted }: DeleteProjectButtonP
   const [isOpen, setIsOpen] = useState(false);
   const deleteProject = useDeleteProject(project.id);
 
-  const confirm = async () => {
+  const handleConfirm = async () => {
     try {
       await deleteProject.mutateAsync();
       onDeleted();
@@ -35,7 +35,7 @@ export function DeleteProjectButton({ project, onDeleted }: DeleteProjectButtonP
           confirmLabel="Delete project"
           isPending={deleteProject.isPending}
           error={deleteProject.error?.message}
-          onConfirm={() => void confirm()}
+          onConfirm={() => void handleConfirm()}
           onClose={() => {
             deleteProject.reset();
             setIsOpen(false);

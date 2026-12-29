@@ -27,7 +27,9 @@ export class TasksRepository {
   /** Resolves to `null` when the project does not exist. */
   create(projectId: string, { dueDate, ...fields }: CreateTaskInput): Promise<Task | null> {
     return nullOnPrismaError(
-      this.prisma.task.create({ data: { ...fields, projectId, dueDate: toColumn(dueDate) } }),
+      this.prisma.task.create({
+        data: { ...fields, projectId, dueDate: toDueDateColumn(dueDate) },
+      }),
       FOREIGN_KEY_VIOLATION,
     );
   }
@@ -35,7 +37,10 @@ export class TasksRepository {
   /** Resolves to `null` when the task does not exist. */
   update(id: string, { dueDate, ...fields }: UpdateTaskInput): Promise<Task | null> {
     return nullOnPrismaError(
-      this.prisma.task.update({ where: { id }, data: { ...fields, dueDate: toColumn(dueDate) } }),
+      this.prisma.task.update({
+        where: { id },
+        data: { ...fields, dueDate: toDueDateColumn(dueDate) },
+      }),
       RECORD_NOT_FOUND,
     );
   }
@@ -47,5 +52,5 @@ export class TasksRepository {
 }
 
 /** Keeps `undefined` (leave unchanged) distinct from `null` (clear the date). */
-const toColumn = (dueDate: string | null | undefined) =>
+const toDueDateColumn = (dueDate: string | null | undefined) =>
   dueDate ? parseCalendarDate(dueDate) : (dueDate as null | undefined);

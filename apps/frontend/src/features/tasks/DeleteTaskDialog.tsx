@@ -7,7 +7,7 @@ import { useDeleteTask } from './mutations';
 export function DeleteTaskDialog({ task, onClose }: { task: Task; onClose: () => void }) {
   const deleteTask = useDeleteTask(task);
 
-  const confirm = async () => {
+  const handleConfirm = async () => {
     try {
       await deleteTask.mutateAsync();
     } catch {
@@ -26,7 +26,7 @@ export function DeleteTaskDialog({ task, onClose }: { task: Task; onClose: () =>
       confirmLabel="Delete task"
       isPending={deleteTask.isPending}
       error={deleteTask.error?.message}
-      onConfirm={() => void confirm()}
+      onConfirm={() => void handleConfirm()}
       onClose={onClose}
     >
       <strong className="font-medium text-fg">{task.title}</strong> will be permanently deleted.

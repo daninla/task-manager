@@ -20,7 +20,7 @@ interface ProjectFormProps {
 }
 
 export function ProjectForm({ project, cancelTo, onSaved }: ProjectFormProps) {
-  const save = useSaveProject(project?.id);
+  const saveProject = useSaveProject(project?.id);
   const { register, handleSubmit, setError, formState } = useForm<
     ProjectFormValues,
     unknown,
@@ -37,7 +37,7 @@ export function ProjectForm({ project, cancelTo, onSaved }: ProjectFormProps) {
         onSaved(project);
         return;
       }
-      onSaved(await save.mutateAsync(project ? pickDirty(input, dirtyFields) : input));
+      onSaved(await saveProject.mutateAsync(project ? pickDirty(input, dirtyFields) : input));
     } catch (error) {
       applyServerError(error, ['name', 'description'], setError);
     }

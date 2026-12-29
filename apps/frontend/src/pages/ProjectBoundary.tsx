@@ -12,7 +12,7 @@ export function ProjectBoundary({ children }: { children: (project: Project) => 
 
   if (projects) {
     const project = projects.find(({ id }) => id === projectId);
-    return project ? children(project) : <NotFoundPage what="Project" />;
+    return project ? children(project) : <NotFoundPage resource="Project" />;
   }
   return error ? (
     <ErrorMessage title="Could not load the project" error={error} onRetry={() => void refetch()} />

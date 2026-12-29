@@ -5,26 +5,26 @@ import { ProjectsRepository } from '../repositories/projects.repository.js';
 
 @Injectable()
 export class ProjectsService {
-  constructor(private readonly projects: ProjectsRepository) {}
+  constructor(private readonly projectsRepository: ProjectsRepository) {}
 
   async list(): Promise<Project[]> {
-    return (await this.projects.findAll()).map(toProject);
+    return (await this.projectsRepository.findAll()).map(toProject);
   }
 
   async get(id: string): Promise<Project> {
-    return toProject(assertFound(await this.projects.findById(id)));
+    return toProject(requireProject(await this.projectsRepository.findById(id)));
   }
 
   async create(input: CreateProjectInput): Promise<Project> {
-    return toProject(await this.projects.create(input));
+    return toProject(await this.projectsRepository.create(input));
   }
 
   async update(id: string, input: UpdateProjectInput): Promise<Project> {
-    return toProject(assertFound(await this.projects.update(id, input)));
+    return toProject(requireProject(await this.projectsRepository.update(id, input)));
   }
 
   async delete(id: string): Promise<void> {
-    if (!(await this.projects.delete(id))) {
+    if (!(await this.projectsRepository.delete(id))) {
       throw projectNotFound();
     }
   }
@@ -32,7 +32,7 @@ export class ProjectsService {
 
 const projectNotFound = () => new NotFoundException('Project not found');
 
-function assertFound(project: ProjectRecord | null): ProjectRecord {
+function requireProject(project: ProjectRecord | null): ProjectRecord {
   if (!project) {
     throw projectNotFound();
   }

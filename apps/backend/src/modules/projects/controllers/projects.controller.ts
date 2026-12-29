@@ -11,23 +11,23 @@ import { ProjectsService } from '../services/projects.service.js';
 
 @Controller('projects')
 export class ProjectsController {
-  constructor(private readonly projects: ProjectsService) {}
+  constructor(private readonly projectsService: ProjectsService) {}
 
   @Get()
   list(): Promise<Project[]> {
-    return this.projects.list();
+    return this.projectsService.list();
   }
 
   @Post()
   create(
     @Body(new ZodValidationPipe(createProjectSchema)) input: CreateProjectInput,
   ): Promise<Project> {
-    return this.projects.create(input);
+    return this.projectsService.create(input);
   }
 
   @Get(':projectId')
   get(@Param('projectId', uuidParam('projectId')) id: string): Promise<Project> {
-    return this.projects.get(id);
+    return this.projectsService.get(id);
   }
 
   @Patch(':projectId')
@@ -35,12 +35,12 @@ export class ProjectsController {
     @Param('projectId', uuidParam('projectId')) id: string,
     @Body(new ZodValidationPipe(updateProjectSchema)) input: UpdateProjectInput,
   ): Promise<Project> {
-    return this.projects.update(id, input);
+    return this.projectsService.update(id, input);
   }
 
   @Delete(':projectId')
   @HttpCode(204)
   delete(@Param('projectId', uuidParam('projectId')) id: string): Promise<void> {
-    return this.projects.delete(id);
+    return this.projectsService.delete(id);
   }
 }

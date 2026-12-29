@@ -24,7 +24,7 @@ interface TaskFormProps {
 }
 
 export function TaskForm({ projectId, task, cancelTo, onSaved }: TaskFormProps) {
-  const save = useSaveTask(projectId, task?.id);
+  const saveTask = useSaveTask(projectId, task?.id);
   const { register, handleSubmit, setError, formState } = useForm<
     TaskFormValues,
     unknown,
@@ -47,7 +47,7 @@ export function TaskForm({ projectId, task, cancelTo, onSaved }: TaskFormProps) 
         onSaved(task);
         return;
       }
-      onSaved(await save.mutateAsync(task ? pickDirty(input, dirtyFields) : input));
+      onSaved(await saveTask.mutateAsync(task ? pickDirty(input, dirtyFields) : input));
     } catch (error) {
       applyServerError(error, ['title', 'description', 'status', 'priority', 'dueDate'], setError);
     }

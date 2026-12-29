@@ -2,8 +2,8 @@ import { Link } from 'react-router';
 import { buttonClass } from '../shared/ui/button-styles';
 import { Message } from '../shared/ui/states';
 
-export function NotFoundPage({ what = 'Page' }: { what?: 'Page' | 'Project' | 'Task' }) {
-  const title = `${what} not found`;
+export function NotFoundPage({ resource = 'Page' }: { resource?: 'Page' | 'Project' | 'Task' }) {
+  const title = `${resource} not found`;
   return (
     <>
       <title>{`${title} · Task Manager`}</title>

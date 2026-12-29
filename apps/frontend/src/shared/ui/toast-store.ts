@@ -6,7 +6,7 @@ export interface Toast {
   message: string;
 }
 
-const VISIBLE_MS = 5000;
+const TOAST_DURATION_MS = 5000;
 let nextId = 0;
 
 interface ToastState {
@@ -23,5 +23,5 @@ export const useToastStore = create<ToastState>()((set) => ({
 export function showToast(kind: Toast['kind'], message: string): void {
   const id = nextId++;
   useToastStore.setState((state) => ({ toasts: [...state.toasts, { id, kind, message }] }));
-  setTimeout(() => useToastStore.getState().dismiss(id), VISIBLE_MS);
+  setTimeout(() => useToastStore.getState().dismiss(id), TOAST_DURATION_MS);
 }

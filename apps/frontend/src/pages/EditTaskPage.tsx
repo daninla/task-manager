@@ -26,7 +26,7 @@ function EditTask({ project, taskId }: { project: Project; taskId: string }) {
 
   if (!task) {
     if (error instanceof ApiError && error.isClientError) {
-      return <NotFoundPage what="Task" />;
+      return <NotFoundPage resource="Task" />;
     }
     return error ? (
       <ErrorMessage title="Could not load the task" error={error} onRetry={() => void refetch()} />
@@ -35,7 +35,7 @@ function EditTask({ project, taskId }: { project: Project; taskId: string }) {
     );
   }
   if (task.projectId !== project.id) {
-    return <NotFoundPage what="Task" />;
+    return <NotFoundPage resource="Task" />;
   }
   return (
     <>

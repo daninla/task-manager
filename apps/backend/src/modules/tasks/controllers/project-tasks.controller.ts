@@ -11,14 +11,14 @@ import { TasksService } from '../services/tasks.service.js';
 
 @Controller('projects/:projectId/tasks')
 export class ProjectTasksController {
-  constructor(private readonly tasks: TasksService) {}
+  constructor(private readonly tasksService: TasksService) {}
 
   @Get()
   list(
     @Param('projectId', uuidParam('projectId')) projectId: string,
     @Query(new ZodValidationPipe(taskFiltersSchema)) filters: TaskFilters,
   ): Promise<Task[]> {
-    return this.tasks.listByProject(projectId, filters);
+    return this.tasksService.listByProject(projectId, filters);
   }
 
   @Post()
@@ -26,6 +26,6 @@ export class ProjectTasksController {
     @Param('projectId', uuidParam('projectId')) projectId: string,
     @Body(new ZodValidationPipe(createTaskSchema)) input: CreateTaskInput,
   ): Promise<Task> {
-    return this.tasks.create(projectId, input);
+    return this.tasksService.create(projectId, input);
   }
 }
