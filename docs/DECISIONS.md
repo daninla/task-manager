@@ -22,7 +22,7 @@ These choices were discussed and confirmed. Do not reopen them unless a real com
 | Unit tests | Vitest |
 | HTTP integration tests | Supertest |
 | E2E | Playwright |
-| Local database | Docker Compose for PostgreSQL only |
+| Docker Compose | PostgreSQL and the API; the web app runs with Vite |
 | Theme | Dark (default) and light |
 | Visual direction | Linear-inspired, original implementation |
 | Task presentation | Compact list view |
@@ -60,7 +60,7 @@ Choices left open by the specification:
 - **Filtering is server-side** (`?status=&priority=`), backed by the `(projectId, status)` index, which also serves plain `projectId` lookups. The active filters live in the page URL.
 - **Partial updates**: omitted fields stay unchanged, `null` (or blank text) clears optional fields, empty bodies and unknown fields are rejected with 400. A task cannot be moved between projects, so `projectId` in the body is rejected.
 - **Validation**: a small custom Zod pipe. Unknown body fields and query parameters are rejected alike.
-- **Exposure**: without authentication the API binds to `127.0.0.1` and parses only JSON bodies, so neither the network nor other websites can write to it.
+- **Exposure**: without authentication the API binds to `127.0.0.1` (in Docker, the port is published there) and parses only JSON bodies, so neither the network nor other websites can write to it.
 - **Dependency overrides** in `pnpm-workspace.yaml` pull patched `effect` and `mysql2` into the Prisma CLI.
 - **Project routes share a layout** (`ProjectLayout`) that resolves the project and handles loading, failure and unknown IDs once for all nested pages.
 - **Forms are presentational**: they validate and report values, and pages decide which mutation to run. Edit pages send only changed fields.
@@ -71,6 +71,7 @@ Choices left open by the specification:
 - **Translations** are typed objects in `shared/i18n` instead of an i18n library: two languages need no plural rules or lazy loading, and TypeScript rejects a dictionary with a missing entry. API error messages stay in English; the UI translates errors by HTTP status and validation code.
 - **Preferences** (theme and language) live in a persisted Zustand store and are validated when read from `localStorage`.
 - **Palette**: neutral layers with one iris accent. All colors are tokens in `app/styles.css`; text meets WCAG AA contrast on every surface.
+- **API image** (`apps/backend/Dockerfile`) replaces the original PostgreSQL-only Compose setup, so that one command starts the project. It keeps the Prisma CLI and `tsx` because the container migrates and seeds an empty database on start. It is meant for local use; a production image would be split into stages.
 - **Backend build**: plain `tsc` and `node --watch`; the Nest CLI added nothing needed here.
 - **Zustand** is used only for toast notifications, which must outlive the page that triggered them, and for display preferences.
 - **Single project lookups in the UI** come from the cached project list that the sidebar needs anyway.

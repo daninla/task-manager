@@ -10,18 +10,30 @@ A small full-stack dashboard for managing projects and their tasks: project and 
 - pnpm 11 or newer
 - Docker with Docker Compose
 
-## Setup
+## Quick start
+
+With Docker running:
+
+```bash
+pnpm install
+pnpm start
+```
+
+Open <http://localhost:5173>. `pnpm start` builds the API image, starts PostgreSQL and the API in Docker, applies migrations, adds example data to an empty database and runs the web app. No `.env` is needed. `Ctrl+C` stops the web app and `pnpm stop` stops the containers; the data is kept.
+
+## Developing the API
+
+Here only PostgreSQL runs in Docker, and the API restarts on every change. Run `pnpm stop` first if the API container is up, because both use port 3000.
 
 ```bash
 cp .env.example .env
-pnpm install
 pnpm db:up       # start PostgreSQL and wait until it is healthy
 pnpm db:deploy   # apply migrations
 pnpm db:seed     # three example projects with tasks
 pnpm dev
 ```
 
-Open <http://localhost:5173>. The API runs on <http://localhost:3000/api>; the Vite dev server proxies `/api` to it.
+After the first time, `pnpm db:up` and `pnpm dev` are enough. The API runs on <http://localhost:3000/api>; the Vite dev server proxies `/api` to it.
 
 ### Environment
 
@@ -29,6 +41,7 @@ Open <http://localhost:5173>. The API runs on <http://localhost:3000/api>; the V
 | ------------------- | --------------------------------------------------------- |
 | `DATABASE_URL`      | Database for the API, migrations and seed                 |
 | `API_PORT`          | API port (default `3000`)                                 |
+| `API_HOST`          | Address the API listens on (default `127.0.0.1`)          |
 | `TEST_DATABASE_URL` | Integration test database; the name must end with `_test` |
 | `E2E_DATABASE_URL`  | E2E test database; the name must end with `_e2e`          |
 
@@ -38,6 +51,7 @@ The test databases are created automatically and **wiped by the tests**. If port
 
 | Command                                              | What it does                                                                               |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `pnpm start` / `pnpm stop`                           | Database and API in Docker plus the web app / stop the containers                          |
 | `pnpm dev`                                           | API and web app in watch mode                                                              |
 | `pnpm build`                                         | Production builds (`node apps/backend/dist/main.js`, static files in `apps/frontend/dist`) |
 | `pnpm lint` / `pnpm format:check` / `pnpm typecheck` | Static checks (`pnpm format` rewrites files)                                               |
@@ -132,4 +146,4 @@ Successful responses return the resource itself, without an envelope. Errors sha
 
 ## Scope
 
-There is no authentication: this is a single shared workspace intended for local use. The API therefore listens on `127.0.0.1` only and accepts only JSON bodies, which other websites cannot send to it.
+There is no authentication: this is a single shared workspace intended for local use. The API is therefore reachable from this machine only (in Docker, its port is published on `127.0.0.1`) and accepts only JSON bodies, which other websites cannot send to it.

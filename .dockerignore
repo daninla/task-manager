@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+.git
+.claude
+apps/frontend
+apps/backend/src/generated
+docs
+e2e
+playwright-report
+test-results

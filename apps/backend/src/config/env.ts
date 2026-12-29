@@ -3,6 +3,8 @@ import { z } from 'zod';
 
 const envSchema = z.object({
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+  // There is no authentication, so by default the API is not reachable from the network.
+  API_HOST: z.string().default('127.0.0.1'),
   API_PORT: z.coerce.number().int().min(1).max(65535).default(3000),
 });
 

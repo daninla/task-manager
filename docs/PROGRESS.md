@@ -37,6 +37,7 @@
 | 2026-12-29 | All checks after adding languages and themes | Pass | 54 unit, 16 integration, 8 E2E tests in each of 3 browsers; light and dark, English and Ukrainian screenshots reviewed |
 | 2026-12-29 | All checks after reducing themes to dark (default) and light | Pass | Same test counts |
 | 2026-12-29 | All checks after adding the task details page | Pass | 56 unit, 16 integration, 9 E2E tests in each of 3 browsers |
+| 2026-12-29 | `pnpm start` parts on a clean copy without `.env` | Pass | Image build, migrations, seed, restart without data loss, web app proxying to the container; run on spare ports |
 
 ## Blockers and known limitations
 - Safari is covered through Playwright WebKit, not the Safari app itself.
