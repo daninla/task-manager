@@ -61,6 +61,17 @@ describe('Projects API', () => {
     await t.api().patch(`/api/projects/${UNKNOWN_ID}`).send({}).expect(400);
   });
 
+  it('accepts JSON only, so other sites cannot submit forms to the API', async () => {
+    await t.api().post('/api/projects').type('form').send({ name: 'Forged' }).expect(400);
+    await t.api().post('/api/projects').type('text').send('{"name":"Forged"}').expect(400);
+    expect(await t.prisma.project.count()).toBe(0);
+  });
+
+  it('does not reveal the server framework', async () => {
+    const { headers } = await t.api().get('/api/projects').expect(200);
+    expect(headers).not.toHaveProperty('x-powered-by');
+  });
+
   it('returns 400 for malformed IDs and 404 for unknown ones', async () => {
     const malformed = await t.api().get('/api/projects/42').expect(400);
     expect(malformed.body.details).toEqual([

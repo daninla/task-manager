@@ -76,6 +76,7 @@ describe('Tasks API', () => {
     expect(await titles({ status: 'TODO', priority: 'HIGH' })).toEqual(['A']);
     expect(await titles({ status: 'IN_PROGRESS' })).toEqual([]);
     await t.api().get(tasksUrl).query({ status: 'NOPE' }).expect(400);
+    await t.api().get(tasksUrl).query({ stat: 'TODO' }).expect(400);
   });
 
   it('stores due dates as plain calendar days', async () => {

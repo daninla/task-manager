@@ -61,7 +61,7 @@ export const updateTaskSchema = z
 
 export const updateTaskStatusSchema = z.strictObject({ status: taskStatusSchema });
 
-export const taskFiltersSchema = z.object({
+export const taskFiltersSchema = z.strictObject({
   status: taskStatusSchema.optional(),
   priority: taskPrioritySchema.optional(),
 });

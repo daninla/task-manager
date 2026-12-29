@@ -6,7 +6,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig(({ mode }) => {
   // Shares the repository-level .env with the API; only API_PORT is read and nothing reaches the bundle.
   const { API_PORT = '3000' } = loadEnv(mode, '../..', 'API_PORT');
-  const proxy = { '/api': `http://localhost:${API_PORT}` };
+  const proxy = { '/api': `http://127.0.0.1:${API_PORT}` };
 
   return {
     plugins: [react(), tailwindcss()],

@@ -1,14 +1,18 @@
 import type { Server } from 'node:http';
-import type { INestApplication } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { AppModule } from '../src/app.module.js';
+import { APP_OPTIONS, configureApp } from '../src/configure-app.js';
 import { PrismaService } from '../src/database/prisma.service.js';
 
 export async function createTestApp() {
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
-  const app: INestApplication<Server> = moduleRef.createNestApplication({ logger: false });
-  app.setGlobalPrefix('api');
+  const app = moduleRef.createNestApplication<NestExpressApplication<Server>>({
+    ...APP_OPTIONS,
+    logger: false,
+  });
+  configureApp(app);
   await app.init();
   const prisma = app.get(PrismaService);
   return {

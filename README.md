@@ -101,7 +101,7 @@ Decisions and version pins are explained in [docs/DECISIONS.md](docs/DECISIONS.m
 | `priority`     | `LOW`, `MEDIUM` (default), `HIGH`       |
 | `dueDate`      | Optional, `YYYY-MM-DD`, from 1900-01-01 |
 
-Text is trimmed. On update, omitted fields stay unchanged and `null` clears optional ones. A task cannot be moved to another project.
+Request bodies must be sent as `application/json`. Text is trimmed; unknown fields and query parameters are rejected. On update, omitted fields stay unchanged and `null` clears optional ones. A task cannot be moved to another project.
 
 ```bash
 curl -X POST http://localhost:3000/api/projects/00000000-0000-4000-8000-000001000000/tasks \
@@ -124,4 +124,4 @@ Successful responses return the resource itself, without an envelope. Errors sha
 
 ## Scope
 
-There is no authentication: this is a single shared workspace intended for local use.
+There is no authentication: this is a single shared workspace intended for local use. The API therefore listens on `127.0.0.1` only and accepts only JSON bodies, which other websites cannot send to it.

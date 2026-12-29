@@ -28,7 +28,7 @@ export default defineConfig({
   webServer: [
     {
       command: 'pnpm --filter @task-manager/backend db:deploy && node apps/backend/dist/main.js',
-      url: `http://localhost:${API_PORT}/api/projects`,
+      url: `http://127.0.0.1:${API_PORT}/api/projects`,
       env: { DATABASE_URL: databaseUrl, API_PORT },
       reuseExistingServer: false,
     },

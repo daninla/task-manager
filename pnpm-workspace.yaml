@@ -5,3 +5,8 @@ allowBuilds:
   '@prisma/engines': true
   esbuild: true
   prisma: true
+# Patched versions of Prisma CLI dependencies (GHSA-7589-6fvf-x4pw, GHSA-f763-mv98-7rv9).
+# Remove once Prisma 7 ships them itself.
+overrides:
+  effect@<3.22.1: ^3.22.1
+  mysql2@<3.25.0: ^3.25.0

@@ -59,7 +59,9 @@ Version pins that differ from the newest release, and why:
 Choices left open by the specification:
 - **Filtering is server-side** (`?status=&priority=`), backed by the `(projectId, status)` index, which also serves plain `projectId` lookups. The active filters live in the page URL.
 - **Partial updates**: omitted fields stay unchanged, `null` (or blank text) clears optional fields, empty bodies and unknown fields are rejected with 400. A task cannot be moved between projects, so `projectId` in the body is rejected.
-- **Validation**: a small custom Zod pipe.
+- **Validation**: a small custom Zod pipe. Unknown body fields and query parameters are rejected alike.
+- **Exposure**: without authentication the API binds to `127.0.0.1` and parses only JSON bodies, so neither the network nor other websites can write to it.
+- **Dependency overrides** in `pnpm-workspace.yaml` pull patched `effect` and `mysql2` into the Prisma CLI.
 - **Backend build**: plain `tsc` and `node --watch`; the Nest CLI added nothing needed here.
 - **Zustand** is used only for toast notifications, which must outlive the page that triggered them.
 - **Single project lookups in the UI** come from the cached project list that the sidebar needs anyway.
