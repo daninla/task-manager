@@ -25,7 +25,7 @@ export function DeleteProjectButton({ project, onDeleted }: DeleteProjectButtonP
 
   return (
     <>
-      <Button onClick={() => setIsOpen(true)}>
+      <Button variant="ghost" onClick={() => setIsOpen(true)}>
         <TrashIcon />
         Delete
       </Button>

@@ -1,7 +1,7 @@
-import { type Task, TASK_STATUSES, type TaskStatus } from '@task-manager/shared';
+import type { Task, TaskStatus } from '@task-manager/shared';
 import { useRef } from 'react';
 import { StatusIcon } from '@/entities/task/StatusIcon';
-import { STATUS_LABELS } from '@/entities/task/labels';
+import { STATUS_OPTIONS } from '@/entities/task/options';
 import { useKeepFocusInList } from '@/shared/lib/focus';
 import { ChevronIcon } from '@/shared/ui/icons';
 import { useUpdateTaskStatus } from './mutations';
@@ -26,11 +26,11 @@ export function StatusSelect({ task }: { task: Task }) {
         aria-busy={updateStatus.isPending}
         value={status}
         onChange={(event) => updateStatus.mutate(event.target.value as TaskStatus)}
-        className="w-34 appearance-none pointer-coarse:w-36 rounded-md border border-transparent bg-transparent py-1 pr-6 pl-8 transition-colors hover:border-line hover:bg-raised aria-busy:opacity-60 pointer-coarse:min-h-11 pointer-coarse:text-base"
+        className="field-sizing-content h-8 md:w-34 appearance-none rounded-lg border border-transparent bg-transparent pr-7 pl-8 transition-colors hover:border-line hover:bg-hover aria-busy:opacity-60 pointer-coarse:h-11 pointer-coarse:text-base"
       >
-        {TASK_STATUSES.map((value) => (
+        {STATUS_OPTIONS.map(({ value, label }) => (
           <option key={value} value={value}>
-            {STATUS_LABELS[value]}
+            {label}
           </option>
         ))}
       </select>

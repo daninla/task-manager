@@ -52,7 +52,7 @@ test('manages a project and its tasks from creation to deletion', async ({ page,
   await page.getByRole('link', { name: 'Edit Write release notes' }).click();
   await expect(page.getByLabel('Due date')).toHaveValue('2020-02-29');
   await page.getByLabel('Title').fill('Publish release notes');
-  await page.getByLabel('Priority').selectOption('High');
+  await page.getByRole('radio', { name: 'High' }).check();
   await page.getByRole('button', { name: 'Save changes' }).click();
   await expect(taskRow(page, 'Publish release notes')).toContainText('High');
 
@@ -88,7 +88,8 @@ test('filters tasks and keeps the filters while editing', async ({ page, request
   await expect(rows).toHaveCount(3);
   await page.getByLabel('Filter by priority').selectOption('High');
   await expect(rows).toHaveCount(2);
-  await page.getByLabel('Filter by status').selectOption('To do');
+  await page.getByRole('radio', { name: 'To do' }).click();
+  await expect(page.getByRole('radio', { name: 'To do' })).toBeChecked();
   await expect(rows).toHaveCount(1);
   await expect(taskRow(page, 'Alpha')).toBeVisible();
 
@@ -156,7 +157,7 @@ test('shows a new task even when it does not match the active filter', async ({
   await page.getByLabel('Title').fill('Fresh');
   await page.getByRole('button', { name: 'Create task' }).click();
   await expect(taskRow(page, 'Fresh')).toBeVisible();
-  await expect(page.getByLabel('Filter by status')).toHaveValue('');
+  await expect(page.getByRole('radio', { name: 'All' })).toBeChecked();
 });
 
 test('keeps the dialog open while a deletion is in progress', async ({ page, request }) => {

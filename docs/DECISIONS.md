@@ -62,6 +62,11 @@ Choices left open by the specification:
 - **Validation**: a small custom Zod pipe. Unknown body fields and query parameters are rejected alike.
 - **Exposure**: without authentication the API binds to `127.0.0.1` and parses only JSON bodies, so neither the network nor other websites can write to it.
 - **Dependency overrides** in `pnpm-workspace.yaml` pull patched `effect` and `mysql2` into the Prisma CLI.
+- **Project routes share a layout** (`ProjectLayout`) that resolves the project and handles loading, failure and unknown IDs once for all nested pages.
+- **Forms are presentational**: they validate and report values, and pages decide which mutation to run. Edit pages send only changed fields.
+- **Layer boundaries** (`app → pages → features → entities → shared`) are checked by ESLint.
+- **Typeface**: Geist, self-hosted through `@fontsource-variable/geist`. It is the only visual dependency, covers Cyrillic, and avoids requests to a font CDN.
+- **Palette**: graphite layers with one pale iris accent that carries dark text. All colors are tokens in `app/styles.css`; text meets WCAG AA contrast on every surface.
 - **Backend build**: plain `tsc` and `node --watch`; the Nest CLI added nothing needed here.
 - **Zustand** is used only for toast notifications, which must outlive the page that triggered them.
 - **Single project lookups in the UI** come from the cached project list that the sidebar needs anyway.

@@ -11,7 +11,7 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
     <>
       <ul
         aria-label="Tasks"
-        className="divide-y divide-line rounded-lg border border-line bg-surface"
+        className="divide-y divide-line rounded-xl border border-line bg-canvas/40"
       >
         {tasks.map((task) => (
           <TaskRow key={task.id} task={task} onDelete={() => setTaskToDelete(task)} />

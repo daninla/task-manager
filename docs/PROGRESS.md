@@ -33,6 +33,7 @@
 | 2026-12-29 | Independent read-only review | Done | No critical or high findings; 3 medium and 6 low findings fixed |
 | 2026-12-29 | Second review: 4 security and 5 behaviour findings | Fixed | Regression tests failed before the fixes and pass after them |
 | 2026-12-29 | All checks after those fixes | Pass | 52 unit, 16 integration, 7 E2E tests in each of 3 browsers; `pnpm audit` reports no known vulnerabilities |
+| 2026-12-29 | All checks after the frontend refactor and redesign | Pass | Same test counts; screenshots reviewed at 1280, 768 and 375 px without console errors |
 
 ## Blockers and known limitations
 - Safari is covered through Playwright WebKit, not the Safari app itself.

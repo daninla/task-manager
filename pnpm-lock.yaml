@@ -112,6 +112,9 @@ importers:
 
   apps/frontend:
     dependencies:
+      '@fontsource-variable/geist':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@hookform/resolvers':
         specifier: ^7.0.37
         version: 7.0.37(@standard-schema/spec@1.1.0)(ajv@8.21.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)
@@ -492,6 +495,9 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource-variable/geist@6.0.1':
+    resolution: {integrity: sha512-4/ativG71vj54y7bqfHT6PvSzTmKAIQSg8h9ESi0PeSIdCzwrlrcGW/H9P3yE9UkJ3V1ef6U5XSqrZyKzYzgYw==}
 
   '@hookform/resolvers@7.0.37':
     resolution: {integrity: sha512-VyFiY4uLCHhAfnBITCWR8TyqpMW64XCdQtKCupKw5EuqtGxd8juB+x6Z64krQLiFp/kJKej6zDQBTABCE4Ah/A==}
@@ -3205,6 +3211,8 @@ snapshots:
   '@exodus/bytes@1.16.0(@noble/hashes@1.8.2)':
     optionalDependencies:
       '@noble/hashes': 1.8.2
+
+  '@fontsource-variable/geist@6.0.1': {}
 
   '@hookform/resolvers@7.0.37(@standard-schema/spec@1.1.0)(ajv@8.21.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)':
     dependencies:

@@ -85,7 +85,7 @@ describe('task list', () => {
     const { user, router } = renderApp('/projects/p1?status=BOGUS');
     await screen.findByRole('link', { name: 'B' });
 
-    await user.selectOptions(screen.getByLabelText('Filter by status'), 'To do');
+    await user.click(screen.getByRole('radio', { name: 'To do' }));
     await user.selectOptions(screen.getByLabelText('Filter by priority'), 'High');
     await waitFor(() => {
       expect(screen.queryByRole('link', { name: 'B' })).not.toBeInTheDocument();

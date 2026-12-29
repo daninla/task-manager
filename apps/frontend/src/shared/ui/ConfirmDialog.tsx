@@ -39,7 +39,7 @@ export function ConfirmDialog({
       closedby={isPending ? 'none' : 'closerequest'}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg border border-line bg-raised p-5 text-fg backdrop:bg-black/60"
+      className="m-auto w-[calc(100%-2rem)] max-w-md animate-enter rounded-2xl border border-line bg-surface p-6 text-fg shadow-popover backdrop:bg-black/60"
       onCancel={(event) => {
         event.preventDefault();
         if (!isPending) onClose();
@@ -53,10 +53,10 @@ export function ConfirmDialog({
         else onClose();
       }}
     >
-      <h2 id={titleId} className="text-base font-semibold">
+      <h2 id={titleId} className="text-lg font-semibold tracking-tight">
         {title}
       </h2>
-      <div id={descriptionId} className="mt-2 text-muted [overflow-wrap:anywhere]">
+      <div id={descriptionId} className="mt-2 leading-relaxed text-muted [overflow-wrap:anywhere]">
         {children}
       </div>
       {error && (
@@ -64,8 +64,8 @@ export function ConfirmDialog({
           {error}
         </p>
       )}
-      <div className="mt-5 flex justify-end gap-2">
-        <Button autoFocus onClick={onClose} disabled={isPending}>
+      <div className="mt-6 flex justify-end gap-2">
+        <Button variant="ghost" autoFocus onClick={onClose} disabled={isPending}>
           Cancel
         </Button>
         <Button variant="danger" onClick={onConfirm} disabled={isPending}>

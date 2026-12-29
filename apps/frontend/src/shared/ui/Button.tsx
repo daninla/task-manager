@@ -2,12 +2,13 @@ import type { ComponentProps } from 'react';
 import { Link } from 'react-router';
 
 const base =
-  'inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60 pointer-coarse:min-h-11';
+  'inline-flex h-9 items-center justify-center gap-2 rounded-lg px-3.5 font-medium whitespace-nowrap transition-[color,background-color,border-color,scale] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 pointer-coarse:h-11';
 
 const variants = {
-  primary: 'bg-accent text-white hover:bg-accent-hover active:bg-accent',
-  secondary: 'border border-line bg-raised hover:border-line-strong active:bg-surface',
-  danger: 'bg-danger-solid text-white hover:bg-danger-hover active:bg-danger-solid',
+  primary: 'bg-accent text-accent-fg hover:bg-accent-hover',
+  secondary: 'border border-line bg-raised hover:bg-hover',
+  ghost: 'text-muted hover:bg-raised hover:text-fg',
+  danger: 'bg-danger-solid text-white hover:bg-danger-hover',
 };
 
 interface VariantProps {
@@ -34,7 +35,7 @@ export function ButtonLink({
 }
 
 const iconBase =
-  'inline-flex size-8 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-raised hover:text-fg pointer-coarse:size-11';
+  'inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-hover hover:text-fg pointer-coarse:size-11';
 
 interface IconProps {
   /** Accessible name; an icon alone does not describe the action. */

@@ -1,5 +1,6 @@
 import type { Project } from '@task-manager/shared';
 import { useNavigate } from 'react-router';
+import { ProjectBadge } from '@/entities/project/ProjectBadge';
 import { useProjects } from '@/entities/project/queries';
 import { paths } from '@/shared/config/paths';
 import { ButtonLink } from '@/shared/ui/Button';
@@ -19,19 +20,22 @@ export function ProjectHeader({ project }: { project: Project }) {
   };
 
   return (
-    <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-      <div className="min-w-0">
-        <h1 className="text-xl font-semibold tracking-tight [overflow-wrap:anywhere]">
-          {project.name}
-        </h1>
-        {project.description && (
-          <p className="mt-1.5 max-w-2xl whitespace-pre-line text-muted [overflow-wrap:anywhere]">
-            {project.description}
-          </p>
-        )}
+    <header className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex min-w-0 gap-4">
+        <ProjectBadge project={project} size="lg" />
+        <div className="min-w-0">
+          <h1 className="text-2xl/11 font-semibold tracking-tight [overflow-wrap:anywhere]">
+            {project.name}
+          </h1>
+          {project.description && (
+            <p className="mt-0.5 max-w-xl leading-relaxed whitespace-pre-line text-muted [overflow-wrap:anywhere]">
+              {project.description}
+            </p>
+          )}
+        </div>
       </div>
-      <div className="flex shrink-0 gap-2">
-        <ButtonLink to={paths.editProject(project.id)}>
+      <div className="-ml-3.5 flex shrink-0 gap-1 sm:-mr-3.5 sm:ml-0 sm:pt-1">
+        <ButtonLink to={paths.editProject(project.id)} variant="ghost">
           <PencilIcon />
           Edit
         </ButtonLink>

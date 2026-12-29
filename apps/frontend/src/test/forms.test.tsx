@@ -83,7 +83,7 @@ describe('forms', () => {
       },
     });
     const { user, router } = renderApp('/projects/p1/tasks/t1/edit');
-    await user.selectOptions(await screen.findByLabelText('Priority'), 'High');
+    await user.click(await screen.findByRole('radio', { name: 'High' }));
     await user.click(screen.getByRole('button', { name: 'Save changes' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/projects/p1'));
     expect(patch).toEqual({ priority: 'HIGH' });

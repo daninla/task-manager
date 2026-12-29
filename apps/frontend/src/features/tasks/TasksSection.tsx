@@ -41,23 +41,27 @@ export function TasksSection({ projectId }: { projectId: string }) {
 
   return (
     <section aria-labelledby="tasks-heading">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <h2 id="tasks-heading" className="flex items-baseline gap-2 font-semibold">
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h2 id="tasks-heading" className="flex items-center gap-2 text-base font-semibold">
           Tasks
-          {tasks && <span className="font-normal text-muted tabular-nums">{tasks.length}</span>}
+          {tasks && (
+            <span className="rounded-full bg-raised px-2 py-0.5 text-xs font-medium tabular-nums text-muted">
+              {tasks.length}
+            </span>
+          )}
         </h2>
-        <div className="flex flex-wrap items-center gap-2">
-          <TaskFilterBar
-            filters={filters}
-            isFiltered={isFiltered}
-            onChange={setFilter}
-            onClear={clearFilters}
-          />
-          <ButtonLink to={paths.newTask(projectId, search)} variant="primary">
-            <PlusIcon />
-            New task
-          </ButtonLink>
-        </div>
+        <ButtonLink to={paths.newTask(projectId, search)} variant="primary">
+          <PlusIcon />
+          New task
+        </ButtonLink>
+      </div>
+      <div className="mb-3">
+        <TaskFilterBar
+          filters={filters}
+          isFiltered={isFiltered}
+          onChange={setFilter}
+          onClear={clearFilters}
+        />
       </div>
       <div aria-busy={isPlaceholderData} className="transition-opacity aria-busy:opacity-60">
         {renderContent()}

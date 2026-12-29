@@ -3,7 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router';
 import { ProjectNav } from '@/features/projects/ProjectNav';
 import { paths } from '@/shared/config/paths';
 import { IconButton } from '@/shared/ui/Button';
-import { CloseIcon, LogoIcon, MenuIcon } from '@/shared/ui/icons';
+import { CloseIcon, MenuIcon } from '@/shared/ui/icons';
 import { Toaster } from '@/shared/ui/Toaster';
 
 export function AppShell() {
@@ -27,19 +27,19 @@ export function AppShell() {
     <div className="min-h-dvh lg:pl-64">
       <a
         href="#main"
-        className="sr-only z-20 rounded-md bg-accent px-3 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-20 rounded-md bg-accent px-3 py-2 text-accent-fg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to content
       </a>
 
-      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-line bg-surface lg:flex">
-        <div className="px-4 py-4">
+      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col lg:flex">
+        <div className="px-5 pt-5 pb-3">
           <Brand />
         </div>
         <ProjectNav />
       </aside>
 
-      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surface px-4 py-2 lg:hidden">
+      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-canvas px-4 py-2 lg:hidden">
         <Brand />
         <IconButton
           label="Open project navigation"
@@ -74,9 +74,11 @@ export function AppShell() {
         id="main"
         ref={mainRef}
         tabIndex={-1}
-        className="mx-auto max-w-5xl px-4 py-6 sm:px-8 sm:py-10"
+        className="min-h-[calc(100dvh-3.5rem)] lg:my-2 lg:mr-2 lg:min-h-[calc(100dvh-1rem)] lg:rounded-2xl lg:border lg:border-line lg:bg-surface"
       >
-        <Outlet />
+        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-8 sm:py-10">
+          <Outlet />
+        </div>
       </main>
       <Toaster />
     </div>
@@ -86,8 +88,24 @@ export function AppShell() {
 function Brand() {
   return (
     <Link to={paths.home} className="inline-flex items-center gap-2 rounded-md font-semibold">
-      <LogoIcon className="text-focus" />
+      <Logo />
       Task Manager
     </Link>
+  );
+}
+
+function Logo() {
+  return (
+    <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+      <rect width="32" height="32" rx="9" className="fill-accent" />
+      <path
+        d="m9 16.5 4.5 4.5L23 11.5"
+        fill="none"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="stroke-accent-fg"
+      />
+    </svg>
   );
 }

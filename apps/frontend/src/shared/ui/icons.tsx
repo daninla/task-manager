@@ -21,12 +21,6 @@ function Icon({ children, ...props }: SVGProps<SVGSVGElement> & { children: Reac
 
 type IconProps = SVGProps<SVGSVGElement>;
 
-export const LogoIcon = (props: IconProps) => (
-  <Icon {...props}>
-    <rect x="1.5" y="1.5" width="13" height="13" rx="3.5" />
-    <path d="m5 8.2 2.1 2.1L11 6.2" />
-  </Icon>
-);
 export const PlusIcon = (props: IconProps) => (
   <Icon {...props}>
     <path d="M8 3v10M3 8h10" />
@@ -63,9 +57,9 @@ export const AlertIcon = (props: IconProps) => (
     <path d="M8 5v3.5M8 11h.01" />
   </Icon>
 );
-export const FolderIcon = (props: IconProps) => (
+export const ArrowLeftIcon = (props: IconProps) => (
   <Icon {...props}>
-    <path d="M2 12.5v-9h4l1.5 2H14v7z" />
+    <path d="M13 8H3m4-4L3 8l4 4" />
   </Icon>
 );
 export const CircleIcon = (props: IconProps) => (

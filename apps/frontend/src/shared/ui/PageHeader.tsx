@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { ArrowLeftIcon } from './icons';
 
 /** Heading of a create/edit page with a way back to the project. */
 export function PageHeader({
@@ -9,17 +10,18 @@ export function PageHeader({
   back?: { to: string; label: string };
 }) {
   return (
-    <header className="mb-6">
+    <header className="mb-8">
       <title>{`${title} · Task Manager`}</title>
       {back && (
         <Link
           to={back.to}
-          className="mb-2 inline-block max-w-full truncate rounded text-muted hover:text-fg"
+          className="mb-4 inline-flex max-w-full items-center gap-1.5 rounded text-ui text-muted transition-colors hover:text-fg"
         >
-          ← {back.label}
+          <ArrowLeftIcon className="shrink-0" />
+          <span className="truncate">{back.label}</span>
         </Link>
       )}
-      <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
     </header>
   );
 }

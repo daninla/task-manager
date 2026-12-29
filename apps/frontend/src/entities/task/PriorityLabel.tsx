@@ -8,11 +8,15 @@ const PRIORITY_STYLE = {
   HIGH: { level: 3, className: 'text-high' },
 } as const;
 
-export function PriorityLabel({ priority }: { priority: TaskPriority }) {
+export function PriorityIcon({ priority }: { priority: TaskPriority }) {
   const { level, className } = PRIORITY_STYLE[priority];
+  return <SignalIcon level={level} className={className} />;
+}
+
+export function PriorityLabel({ priority }: { priority: TaskPriority }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 ${className}`}>
-      <SignalIcon level={level} />
+    <span className="inline-flex items-center gap-2 text-muted">
+      <PriorityIcon priority={priority} />
       <span className="sr-only">Priority:</span>
       {PRIORITY_LABELS[priority]}
     </span>

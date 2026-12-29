@@ -51,6 +51,7 @@ export function ProjectForm({ project, submitLabel, cancelTo, onSubmit }: Projec
       <TextField
         label="Name"
         required
+        placeholder="Website redesign"
         autoComplete="off"
         maxLength={PROJECT_NAME_MAX_LENGTH}
         error={errors.name?.message}
@@ -58,6 +59,7 @@ export function ProjectForm({ project, submitLabel, cancelTo, onSubmit }: Projec
       />
       <TextAreaField
         label="Description"
+        placeholder="What is this project about?"
         error={errors.description?.message}
         {...register('description')}
       />

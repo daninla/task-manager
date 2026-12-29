@@ -55,12 +55,18 @@ Before the first E2E run, install the browsers with `pnpm exec playwright instal
 
 ```text
 apps/backend      NestJS modular monolith: Controller → Service → Repository → Prisma
-apps/frontend     React app: app / pages / features / entities / shared
+apps/frontend     React app in layers: app → pages → features → entities → shared
 packages/shared   Zod schemas, enums and API types used by both sides
 e2e               Playwright tests
 ```
 
 - **One contract.** The API validates every request with the schemas in `packages/shared`; the forms use the same ones.
+- **Frontend layers.** Each layer imports only from the ones to its right; ESLint enforces it.
+  - `app`: providers, routes, shell and the color and type tokens (`app/styles.css`).
+  - `pages`: one component per route. They connect features to navigation.
+  - `features`: what the user does: forms, filters, lists and mutations.
+  - `entities`: projects and tasks: API calls, queries, and how they are displayed.
+  - `shared`: UI primitives, the API client and `config/paths.ts`, which builds every in-app URL.
 - **State.** TanStack Query owns server data, the URL owns filters, and Zustand holds only toast notifications.
 - **Due dates are calendar days**, not moments: `YYYY-MM-DD` in the API, `DATE` in PostgreSQL, never converted between timezones. A task is overdue when its due date is before the user's current day and it is not done. This is computed, not stored.
 - **Deleting a project** deletes its tasks through a database-level cascade.

@@ -13,7 +13,7 @@ export function Toaster() {
       {toasts.map(({ id, kind, message }) => (
         <div
           key={id}
-          className="pointer-events-auto flex max-w-sm items-center gap-2 rounded-lg border border-line bg-raised py-1.5 pr-1.5 pl-3 shadow-lg shadow-black/40"
+          className="pointer-events-auto flex max-w-sm items-center gap-2 animate-enter rounded-xl border border-line bg-raised py-1.5 pr-1.5 pl-3.5 shadow-popover"
         >
           {kind === 'success' ? (
             <CheckCircleIcon className="shrink-0 text-success" />

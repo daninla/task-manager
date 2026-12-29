@@ -3,17 +3,16 @@ import {
   type CreateTaskInput,
   createTaskSchema,
   type Task,
-  TASK_PRIORITIES,
-  TASK_STATUSES,
   TASK_TITLE_MAX_LENGTH,
   type TaskFormValues,
 } from '@task-manager/shared';
 import { useForm } from 'react-hook-form';
-import { PRIORITY_LABELS, STATUS_LABELS } from '@/entities/task/labels';
+import { PRIORITY_OPTIONS, STATUS_OPTIONS } from '@/entities/task/options';
 import { applyServerError } from '@/shared/lib/form-errors';
 import { pickDirty } from '@/shared/lib/pick-dirty';
-import { SelectField, TextAreaField, TextField } from '@/shared/ui/fields';
+import { TextAreaField, TextField } from '@/shared/ui/fields';
 import { FormLayout } from '@/shared/ui/FormLayout';
+import { SegmentedControl } from '@/shared/ui/SegmentedControl';
 
 interface TaskFormProps {
   /** Initial values; omit to create a new task. */
@@ -60,6 +59,7 @@ export function TaskForm({ task, submitLabel, cancelTo, onSubmit }: TaskFormProp
       <TextField
         label="Title"
         required
+        placeholder="What needs to be done?"
         autoComplete="off"
         maxLength={TASK_TITLE_MAX_LENGTH}
         error={errors.title?.message}
@@ -67,29 +67,13 @@ export function TaskForm({ task, submitLabel, cancelTo, onSubmit }: TaskFormProp
       />
       <TextAreaField
         label="Description"
+        placeholder="Add context, links or acceptance criteria"
         error={errors.description?.message}
         {...register('description')}
       />
-      <div className="grid gap-5 sm:grid-cols-3">
-        <SelectField label="Status" required error={errors.status?.message} {...register('status')}>
-          {TASK_STATUSES.map((status) => (
-            <option key={status} value={status}>
-              {STATUS_LABELS[status]}
-            </option>
-          ))}
-        </SelectField>
-        <SelectField
-          label="Priority"
-          required
-          error={errors.priority?.message}
-          {...register('priority')}
-        >
-          {TASK_PRIORITIES.map((priority) => (
-            <option key={priority} value={priority}>
-              {PRIORITY_LABELS[priority]}
-            </option>
-          ))}
-        </SelectField>
+      <div className="grid gap-6 sm:grid-cols-2">
+        <SegmentedControl label="Status" options={STATUS_OPTIONS} {...register('status')} />
+        <SegmentedControl label="Priority" options={PRIORITY_OPTIONS} {...register('priority')} />
         <TextField
           label="Due date"
           type="date"

@@ -13,11 +13,11 @@ export function TaskRow({ task, onDelete }: { task: Task; onDelete: () => void }
   const editPath = paths.editTask(task.projectId, task.id, search);
 
   return (
-    <li className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-2 py-1.5 transition-colors hover:bg-raised/50 md:grid-cols-[auto_1fr_5.5rem_11.5rem_auto]">
+    <li className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-2 py-2 transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-raised/60 md:grid-cols-[auto_1fr_5.5rem_11.5rem_auto]">
       <Link
         to={editPath}
-        className={`min-w-0 rounded px-2 font-medium [overflow-wrap:anywhere] hover:underline md:order-2 md:px-0 ${
-          task.status === 'DONE' ? 'text-muted' : ''
+        className={`min-w-0 rounded px-2 font-medium [overflow-wrap:anywhere] underline-offset-4 hover:underline md:order-2 md:px-0 ${
+          task.status === 'DONE' ? 'text-muted line-through decoration-line-strong' : ''
         }`}
       >
         {task.title}
@@ -30,14 +30,14 @@ export function TaskRow({ task, onDelete }: { task: Task; onDelete: () => void }
           <TrashIcon />
         </IconButton>
       </div>
-      <div className="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] md:contents">
+      <div className="col-span-2 flex flex-wrap items-center gap-x-1 gap-y-1 text-ui md:contents">
         <span className="flex md:order-1">
           <StatusSelect task={task} />
         </span>
-        <span className="flex md:order-3">
+        <span className="flex pl-2 md:order-3 md:pl-0">
           <PriorityLabel priority={task.priority} />
         </span>
-        <span className="flex md:order-4">
+        <span className="flex pl-2 md:order-4 md:pl-0">
           <DueDate task={task} />
         </span>
       </div>
