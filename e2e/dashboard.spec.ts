@@ -145,3 +145,59 @@ test('works on a phone without horizontal scrolling', async ({ page, request }) 
   await expect(page.getByRole('heading', { name: 'Second', level: 1 })).toBeVisible();
   await expect(page.getByRole('dialog', { name: 'Project navigation' })).toBeHidden();
 });
+
+test('shows a new task even when it does not match the active filter', async ({
+  page,
+  request,
+}) => {
+  const projectId = await createProject(request, 'Filters');
+  await page.goto(`/projects/${projectId}?status=DONE`);
+  await page.getByRole('link', { name: 'New task' }).click();
+  await page.getByLabel('Title').fill('Fresh');
+  await page.getByRole('button', { name: 'Create task' }).click();
+  await expect(taskRow(page, 'Fresh')).toBeVisible();
+  await expect(page.getByLabel('Filter by status')).toHaveValue('');
+});
+
+test('keeps the dialog open while a deletion is in progress', async ({ page, request }) => {
+  const projectId = await createProject(request, 'Slow');
+  await page.goto(`/projects/${projectId}`);
+  const release = Promise.withResolvers<undefined>();
+  await page.route('**/api/projects/*', async (route) => {
+    await release.promise;
+    await route.fulfill({ status: 500, json: { message: 'Something went wrong' } });
+  });
+
+  await page.getByRole('button', { name: 'Delete', exact: true }).click();
+  await page.getByRole('button', { name: 'Delete project' }).click();
+  await expect(page.getByRole('button', { name: 'Deleting…' })).toBeVisible();
+  // Browsers let a repeated Escape close a dialog even when the page cancels it.
+  for (let press = 0; press < 3; press++) await page.keyboard.press('Escape');
+  release.resolve(undefined);
+
+  const dialog = page.getByRole('alertdialog', { name: 'Delete project?' });
+  await expect(dialog.getByRole('alert')).toHaveText('Something went wrong');
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await expect(dialog).toBeHidden();
+  await page.getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect(dialog).toBeVisible();
+});
+
+test('moves focus to the next task when a status change filters the row out', async ({
+  page,
+  request,
+}) => {
+  const projectId = await createProject(request, 'Focus');
+  await createTask(request, projectId, { title: 'Below' });
+  await createTask(request, projectId, { title: 'Above' });
+  await page.goto(`/projects/${projectId}?status=TODO`);
+
+  const above = page.getByLabel('Status of Above');
+  await above.focus();
+  await above.selectOption('Done');
+  await expect(page.getByLabel('Status of Below')).toBeFocused();
+
+  await page.getByLabel('Status of Below').selectOption('Done');
+  await expect(page.getByRole('heading', { name: 'No matching tasks' })).toBeVisible();
+  await expect(page.getByRole('main')).toBeFocused();
+});

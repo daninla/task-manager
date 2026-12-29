@@ -36,12 +36,21 @@ export function ConfirmDialog({
     <dialog
       ref={ref}
       role="alertdialog"
+      closedby={isPending ? 'none' : 'closerequest'}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       className="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg border border-line bg-raised p-5 text-fg backdrop:bg-black/60"
       onCancel={(event) => {
         event.preventDefault();
         if (!isPending) onClose();
+      }}
+      onClose={() => {
+        // Browsers let a repeated Escape close the dialog despite preventDefault() above, and
+        // older ones do not support `closedby`.
+        const dialog = ref.current;
+        if (!dialog || dialog.open) return;
+        if (isPending) dialog.showModal();
+        else onClose();
       }}
     >
       <h2 id={titleId} className="text-base font-semibold">

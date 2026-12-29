@@ -12,8 +12,16 @@ export function useSaveProject(projectId?: string) {
       projectId
         ? apiRequest<Project>(`/projects/${projectId}`, { method: 'PATCH', body })
         : apiRequest<Project>('/projects', { method: 'POST', body }),
-    // Awaited, so the project page finds the saved project in the list.
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: projectKeys.all }),
+    // Written to the list directly: the project page must find it even if the refetch fails.
+    onSuccess: async (saved) => {
+      await queryClient.cancelQueries({ queryKey: projectKeys.all });
+      queryClient.setQueryData<Project[]>(projectKeys.all, (projects) =>
+        projectId
+          ? projects?.map((project) => (project.id === saved.id ? saved : project))
+          : projects && [...projects, saved],
+      );
+      void queryClient.invalidateQueries({ queryKey: projectKeys.all });
+    },
   });
 }
 

@@ -148,6 +148,43 @@ describe('project deletion', () => {
   });
 });
 
+describe('project list freshness', () => {
+  const failure = () => Response.json({ message: 'Something went wrong' }, { status: 500 });
+
+  it('opens a created project even when the list cannot be refreshed', async () => {
+    let created = false;
+    mockApi({
+      'GET /projects': () => (created ? failure() : Response.json([website])),
+      'GET /projects/p2/tasks': () => Response.json([]),
+      'POST /projects': () => {
+        created = true;
+        return Response.json(mobile, { status: 201 });
+      },
+    });
+    const { user } = renderApp('/projects/new');
+    await screen.findByRole('link', { name: 'Website' });
+    await user.type(screen.getByLabelText('Name'), 'Mobile');
+    await user.click(screen.getByRole('button', { name: 'Create project' }));
+    expect(await screen.findByRole('heading', { name: 'Mobile' })).toBeVisible();
+  });
+
+  it('drops a project that was deleted elsewhere', async () => {
+    let deleted = false;
+    mockApi({
+      'GET /projects': () => Response.json(deleted ? [mobile] : [website, mobile]),
+      'PATCH /projects/p1': () => {
+        deleted = true;
+        return Response.json({ message: 'Project not found' }, { status: 404 });
+      },
+    });
+    const { user } = renderApp('/projects/p1/edit');
+    await user.type(await screen.findByLabelText('Name'), '!');
+    await user.click(screen.getByRole('button', { name: 'Save changes' }));
+    expect(await screen.findByRole('heading', { name: 'Project not found' })).toBeVisible();
+    expect(screen.queryByRole('link', { name: 'Website' })).not.toBeInTheDocument();
+  });
+});
+
 describe('forms', () => {
   it('validates the task title and submits normalized values with defaults', async () => {
     let created: unknown;

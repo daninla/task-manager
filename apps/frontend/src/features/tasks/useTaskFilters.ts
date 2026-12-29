@@ -1,4 +1,4 @@
-import { type TaskFilters, taskFiltersSchema } from '@task-manager/shared';
+import { type Task, type TaskFilters, taskFiltersSchema } from '@task-manager/shared';
 import { useSearchParams } from 'react-router';
 
 /** Filters live in the URL, so they survive reloads and can be shared. */
@@ -23,7 +23,7 @@ export function useTaskFilters() {
 }
 
 /** Unknown values from a hand-edited URL are ignored instead of breaking the page. */
-export function parseTaskFilters(searchParams: URLSearchParams): TaskFilters {
+function parseTaskFilters(searchParams: URLSearchParams): TaskFilters {
   const { status, priority } = taskFiltersSchema.shape;
   const parsedStatus = status.safeParse(searchParams.get('status') ?? undefined).data;
   const parsedPriority = priority.safeParse(searchParams.get('priority') ?? undefined).data;
@@ -32,3 +32,6 @@ export function parseTaskFilters(searchParams: URLSearchParams): TaskFilters {
     ...(parsedPriority && { priority: parsedPriority }),
   };
 }
+
+export const matchesFilters = (task: Task, { status, priority }: TaskFilters): boolean =>
+  (!status || task.status === status) && (!priority || task.priority === priority);
